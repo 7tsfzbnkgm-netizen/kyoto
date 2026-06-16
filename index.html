@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>🎂 京都バースデー旅 DAY 1</title>
+
+<!-- PWA: ホーム画面に追加サポート -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="京都旅🌸">
+<meta name="theme-color" content="#E91E8C">
+
+<!-- アイコン（SVGをbase64で埋め込み） -->
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI0IiBmaWxsPSIjRTkxRThDIi8+PHRleHQgeD0iNjAiIHk9Ijc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjY0Ij7wn4y4PC90ZXh0Pjwvc3ZnPg==">
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoi5Lqs6YO96oGC44O86K2Y5a2Q5Lus5pyoREFZIDEiLCJzaG9ydF9uYW1lIjoi5Lqs6YO96K2Y5a2Q44KJIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiI0ZGRkRGOSIsInRoZW1lX2NvbG9yIjoiI0U5MUU4QyIsInN0YXJ0X3VybCI6Ii4iLCJpY29ucyI6W3sic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhacFpYZENiM2c5SWpFd01DQXhNakFpUGp4eVpXTjBJSGRwWkhSb1BTSXhNakFpSUdobGFXZG9kRDBpTVRJd0lpQnllRDBpTWpRaUlHWnBiR3c5SWpKbU1qWTJNalVpTHo0OGRHVjRkQzl3Wm05dWJXRWlhSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM5emRtY2lJSFpwWlhkQ2IzZzlJakV3TUNBWE1DQXhNREFnYW5Wc2JEb3dhMmxzYkNBdlBqd3ZjMlpuUGp3dmMzWm5QZz09Iiwic2l6ZXMiOiIxNTJ4MTUyIiwidHlwZSI6ImltYWdlL3N2Zyt4bWwifV19">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;900&family=Kaisei+Decol:wght@400;700&display=swap');
+
+:root {
+  --pink: #F06292;
+  --pink-light: #FCE4EC;
+  --pink-pale: #FFF0F5;
+  --gold: #FFB300;
+  --gold-light: #FFF8E1;
+  --green: #66BB6A;
+  --green-light: #E8F5E9;
+  --blue: #42A5F5;
+  --blue-light: #E3F2FD;
+  --purple: #AB47BC;
+  --cream: #FFFDF9;
+  --dark: #3E2723;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  background: var(--cream);
+  min-height: 100vh;
+  max-width: 430px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: linear-gradient(160deg, #F06292 0%, #E91E8C 60%, #C2185B 100%);
+  padding: 20px 20px 16px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.header-deco {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(255,255,255,0.12) 0%, transparent 35%),
+    radial-gradient(circle at 85% 20%, rgba(255,255,255,0.1) 0%, transparent 30%);
+  pointer-events: none;
+}
+.header-tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.25);
+  border-radius: 20px;
+  padding: 3px 14px;
+  font-size: 10px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.12em;
+  margin-bottom: 6px;
+}
+.header h1 {
+  font-family: 'Kaisei Decol', serif;
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.header-sub {
+  color: rgba(255,255,255,0.88);
+  font-size: 12px;
+  margin-top: 3px;
+  font-weight: 700;
+}
+.header-icons { font-size: 20px; margin-top: 6px; }
+
+/* ===== PROGRESS ===== */
+.progress-bar-wrap {
+  background: white;
+  padding: 10px 18px 8px;
+  border-bottom: 2px dashed #FCE4EC;
+}
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #888;
+}
+.progress-top .cur { color: var(--pink); font-size: 13px; }
+.progress-track {
+  height: 7px;
+  background: #FCE4EC;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink), var(--gold));
+  border-radius: 10px;
+  transition: width 0.6s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* ===== STEP DOTS ===== */
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 16px 4px;
+}
+.dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--pink);
+  background: white;
+  cursor: pointer;
+  transition: all .25s;
+}
+.dot.done { background: #F8BBD0; border-color: #F8BBD0; }
+.dot.active { background: var(--pink); transform: scale(1.35); }
+
+/* ===== MAIN ===== */
+.main {
+  flex: 1;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ===== MAP SVG ===== */
+.map-wrap {
+  background: white;
+  border-radius: 20px;
+  border: 2px solid #FCE4EC;
+  padding: 12px 14px 10px;
+  box-shadow: 0 3px 14px rgba(240,98,146,0.12);
+}
+.map-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--pink);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.map-svg-container {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #E8F5E9;
+  position: relative;
+}
+
+/* ===== EVENT CARD ===== */
+.event-card {
+  background: white;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+  animation: popUp .45s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes popUp {
+  from { opacity:0; transform: translateY(24px) scale(.97); }
+  to   { opacity:1; transform: translateY(0)   scale(1);    }
+}
+.card-bar {
+  height: 5px;
+}
+.card-inner {
+  padding: 16px 18px 18px;
+}
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.card-icon {
+  font-size: 38px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.card-meta { flex: 1; }
+.card-time {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  margin-bottom: 2px;
+}
+.card-title {
+  font-family: 'Kaisei Decol', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.25;
+}
+.card-sub {
+  font-size: 12px;
+  color: #999;
+  margin-top: 1px;
+}
+.card-body {
+  font-size: 13px;
+  color: #555;
+  line-height: 1.8;
+  background: #FAFAFA;
+  border-radius: 12px;
+  padding: 11px 13px;
+}
+.card-tags {
+  margin-top: 9px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.tag {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 2px 11px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ===== NAV ===== */
+.nav {
+  padding: 6px 14px 28px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.btn-back {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 2px solid #F8BBD0;
+  background: white;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: all .2s;
+  color: var(--pink);
+}
+.btn-back:disabled { opacity:.3; cursor:not-allowed; }
+.btn-back:not(:disabled):hover { background: var(--pink-light); }
+.btn-next {
+  flex: 1; height: 50px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(130deg, #F06292, #E91E8C);
+  color: white;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgba(240,98,146,0.38);
+  transition: all .2s;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+}
+.btn-next:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(240,98,146,.45); }
+.btn-next.gold { background: linear-gradient(130deg, #FFB300, #FF8F00); box-shadow: 0 5px 18px rgba(255,179,0,.4); }
+
+/* ===== CELEBRATE ===== */
+.celebrate {
+  display: none;
+  position: fixed; inset: 0;
+  background: linear-gradient(160deg, #F06292 0%, #C2185B 100%);
+  z-index: 99;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 36px 32px;
+  animation: fadeIn .4s ease;
+}
+.celebrate.show { display: flex; }
+@keyframes fadeIn { from { opacity:0 } to { opacity:1 } }
+.cel-emoji { font-size: 72px; animation: bounce .7s cubic-bezier(.34,1.56,.64,1); }
+@keyframes bounce { from { transform: scale(0) } to { transform: scale(1) } }
+.cel-title { font-family: 'Kaisei Decol', serif; color: white; font-size: 26px; font-weight: 700; margin: 16px 0 10px; }
+.cel-body { color: rgba(255,255,255,.9); font-size: 14px; line-height: 1.85; margin-bottom: 28px; }
+.cel-btn {
+  background: white; color: var(--pink);
+  border: none; border-radius: 50px;
+  padding: 13px 38px;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 14px; font-weight: 700;
+  cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.15);
+  transition: transform .2s;
+}
+.cel-btn:hover { transform: scale(1.05); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-deco"></div>
+  <div class="header-tag">🎂 SURPRISE BIRTHDAY TRIP 🎂</div>
+  <h1>京都バースデー旅 DAY 1</h1>
+  <div class="header-sub">2025年 6月 20日（金）</div>
+  <div class="header-icons">🌸🎉🍾🎊🌸</div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-bar-wrap">
+  <div class="progress-top">
+    <span>旅のしおり ✈️</span>
+    <span class="cur" id="step-label">1 / 6</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="prog-fill" style="width:16.6%"></div>
+  </div>
+</div>
+
+<!-- DOTS -->
+<div class="dots" id="dots"></div>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- MAP -->
+  <div class="map-wrap">
+    <div class="map-title">📍 現在地マップ</div>
+    <div class="map-svg-container" id="map-box"></div>
+  </div>
+
+  <!-- CARD -->
+  <div id="card-wrap"></div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button class="btn-back" id="btn-back" onclick="go(-1)" disabled>◀</button>
+  <button class="btn-next" id="btn-next" onclick="go(1)">次へ ✨</button>
+</div>
+
+<!-- CELEBRATE -->
+<div class="celebrate" id="celebrate">
+  <div class="cel-emoji">🎂</div>
+  <div class="cel-title">DAY 1 完了！✨</div>
+  <div class="cel-body">
+    貴船の川床から、二条城前の名旅館、<br>
+    鴨川の夜風のフレンチまで。<br>
+    最高の誕生日の1日だったね💕<br><br>
+    <strong>お誕生日おめでとう🎉</strong>
+  </div>
+  <button class="cel-btn" onclick="closeCel()">🌸 最初から見る</button>
+</div>
+
+<script>
+// ========== DATA ==========
+const steps = [
+  {
+    timeFrom: "07:30",
+    timeTo:   "09:50",
+    title:    "東京 → 京都 ✈ のぞみ",
+    sub:      "品川駅発 → 京都駅着",
+    icon:     "🚄",
+    color:    "#42A5F5",
+    colorBg:  "#E3F2FD",
+    textColor:"#1565C0",
+    tags: [
+      {label:"新幹線のぞみ", bg:"#E3F2FD", col:"#1565C0"},
+      {label:"約2時間10分", bg:"#F3E5F5", col:"#6A1B9A"},
+    ],
+    body: "恵比寿→品川（山手線5分）でのぞみへ乗り換え。\n品川から京都まで約2時間10分。\n車窓から富士山が見えるかも🗻",
+    map: "shinkansen",
+  },
+  {
+    timeFrom: "10:10",
+    timeTo:   "11:30",
+    title:    "貴船へ移動",
+    sub:      "京都駅 → 貴船口",
+    icon:     "🚋",
+    color:    "#66BB6A",
+    colorBg:  "#E8F5E9",
+    textColor:"#2E7D32",
+    tags: [
+      {label:"地下鉄＋叡電", bg:"#E8F5E9", col:"#2E7D32"},
+      {label:"約60分", bg:"#FFF8E1", col:"#E65100"},
+    ],
+    body: "地下鉄で国際会館へ（約25分）、叡電で貴船口へ（約17分）。\n叡電は山の緑の中を走るレトロな電車🌿\nお迎えが来たらいよいよ川床！",
+    map: "kibune_move",
+  },
+  {
+    timeFrom: "11:30",
+    timeTo:   "14:00",
+    title:    "貴船べにや 川床ランチ",
+    sub:      "川の真上で京料理",
+    icon:     "🌊",
+    color:    "#26A69A",
+    colorBg:  "#E0F2F1",
+    textColor:"#00695C",
+    tags: [
+      {label:"川床", bg:"#E0F2F1", col:"#00695C"},
+      {label:"市内より-10℃🌿", bg:"#E8F5E9", col:"#388E3C"},
+      {label:"予約済み✔", bg:"#FCE4EC", col:"#C2185B"},
+    ],
+    body: "貴船で最大級の広さを誇る老舗。\n清流の真上に板を渡した川床で、鮎の塩焼きや季節の会席料理を。\n市内より10℃近く涼しく、夏でも別天地のような心地よさ🏔",
+    map: "kibune",
+  },
+  {
+    timeFrom: "15:15",
+    timeTo:   "16:00",
+    title:    "HOTEL THE MITSUI KYOTO",
+    sub:      "世界遺産・二条城の向かい",
+    icon:     "🏨",
+    color:    "#AB47BC",
+    colorBg:  "#F3E5F5",
+    textColor:"#6A1B9A",
+    tags: [
+      {label:"ラグジュアリー✨", bg:"#F3E5F5", col:"#6A1B9A"},
+      {label:"三井家旧邸宅跡", bg:"#FFF8E1", col:"#E65100"},
+    ],
+    body: "江戸時代から250年以上、三井総領家の邸宅があった場所に建つ最高級ホテル。\n1703年築の梶井宮門が迎えてくれる、京都屈指の格別な空間✨",
+    map: "mitsui",
+  },
+  {
+    timeFrom: "16:00",
+    timeTo:   "18:30",
+    title:    "MITSUI THE KYOTO SPA",
+    sub:      "ホテル内スパ 2時間半",
+    icon:     "♨️",
+    color:    "#EC407A",
+    colorBg:  "#FCE4EC",
+    textColor:"#880E4F",
+    tags: [
+      {label:"SPA予約済み", bg:"#FCE4EC", col:"#880E4F"},
+      {label:"2時間半💆", bg:"#E8F5E9", col:"#2E7D32"},
+    ],
+    body: "旅の疲れをたっぷり癒す、ホテル内の本格スパ。\n二条城を望む非日常の空間でゆったりトリートメント。\nこの時間だけは、全部忘れてリラックス🌹",
+    map: "mitsui",
+  },
+  {
+    timeFrom: "19:30",
+    timeTo:   "",
+    title:    "ルアン鮒鶴 川床ディナー",
+    sub:      "鴨川沿い 明治3年創業の有形文化財",
+    icon:     "🥂",
+    color:    "#FF7043",
+    colorBg:  "#FBE9E7",
+    textColor:"#BF360C",
+    tags: [
+      {label:"川床フレンチ🍽", bg:"#FBE9E7", col:"#BF360C"},
+      {label:"有形文化財", bg:"#FFF8E1", col:"#E65100"},
+      {label:"🎂お誕生日！", bg:"#FCE4EC", col:"#C2185B"},
+    ],
+    body: "明治3年創業の老舗料亭旅館「鮒鶴」を改装した京フレンチ。\n五層楼閣の建物は国の登録有形文化財🏛\n鴨川の川床から東山の夜景を望みながら、最高の誕生日ディナーを🎂",
+    map: "kamogawa",
+  },
+];
+
+// ========== SVG MAPS ==========
+function buildMap(type) {
+  const maps = {
+    shinkansen: `
+      <svg viewBox="0 0 380 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+        <defs>
+          <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#B3E5FC"/>
+            <stop offset="100%" stop-color="#E1F5FE"/>
+          </linearGradient>
+        </defs>
+        <!-- sky -->
+        <rect width="380" height="180" fill="url(#skyG)" rx="14"/>
+        <!-- ground -->
+        <rect y="130" width="380" height="50" fill="#C8E6C9" rx="0"/>
+        <rect y="130" width="380" height="8" fill="#A5D6A7"/>
+        <!-- 富士山 -->
+        <polygon points="290,30 320,100 260,100" fill="white" opacity=".8"/>
+        <polygon points="290,30 304,55 276,55" fill="#E3F2FD"/>
+        <text x="290" y="115" text-anchor="middle" font-size="10" fill="#666" font-family="sans-serif">富士山🗻</text>
+        <!-- rail lines -->
+        <line x1="0" y1="118" x2="380" y2="118" stroke="#90A4AE" stroke-width="2.5"/>
+        <line x1="0" y1="125" x2="380" y2="125" stroke="#90A4AE" stroke-width="2.5"/>
+        <!-- shinkansen -->
+        <g transform="translate(80,95)">
+          <rect x="0" y="0" width="120" height="28" rx="8" fill="#1565C0"/>
+          <rect x="0" y="0" width="34" height="28" rx="8" fill="#0D47A1"/>
+          <ellipse cx="28" cy="14" rx="18" ry="10" fill="#1565C0"/>
+          <circle cx="20" cy="24" r="5" fill="#333"/>
+          <circle cx="100" cy="24" r="5" fill="#333"/>
+          <rect x="36" y="6" width="16" height="10" rx="2" fill="#B3E5FC" opacity=".8"/>
+          <rect x="56" y="6" width="16" height="10" rx="2" fill="#B3E5FC" opacity=".8"/>
+          <rect x="76" y="6" width="16" height="10" rx="2" fill="#B3E5FC" opacity=".8"/>
+          <text x="14" y="18" font-size="11" fill="white" font-family="sans-serif" font-weight="bold">のぞみ</text>
+        </g>
+        <!-- labels -->
+        <text x="30" y="165" font-size="12" fill="#2E7D32" font-family="sans-serif" font-weight="bold">🚉品川</text>
+        <text x="300" y="165" font-size="12" fill="#C62828" font-family="sans-serif" font-weight="bold">🏯京都</text>
+        <!-- speed lines -->
+        <line x1="10" y1="105" x2="60" y2="105" stroke="#90CAF9" stroke-width="2" opacity=".6"/>
+        <line x1="10" y1="112" x2="50" y2="112" stroke="#90CAF9" stroke-width="1.5" opacity=".4"/>
+        <line x1="10" y1="99"  x2="45" y2="99"  stroke="#90CAF9" stroke-width="1" opacity=".3"/>
+      </svg>`,
+
+    kibune_move: `
+      <svg viewBox="0 0 380 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+        <!-- bg -->
+        <rect width="380" height="180" fill="#E8F5E9" rx="14"/>
+        <!-- sky -->
+        <rect width="380" height="110" fill="#E1F5FE" rx="14"/>
+        <!-- trees -->
+        <g opacity=".7">
+          <circle cx="30" cy="90" r="22" fill="#66BB6A"/>
+          <rect x="26" y="100" width="8" height="20" fill="#795548"/>
+          <circle cx="70" cy="80" r="18" fill="#43A047"/>
+          <rect x="66" y="90" width="7" height="18" fill="#795548"/>
+          <circle cx="320" cy="85" r="20" fill="#66BB6A"/>
+          <rect x="316" y="95" width="8" height="20" fill="#795548"/>
+          <circle cx="355" cy="75" r="17" fill="#43A047"/>
+          <rect x="351" y="85" width="7" height="18" fill="#795548"/>
+        </g>
+        <!-- road/track -->
+        <rect y="115" x="0" width="380" height="14" fill="#B0BEC5"/>
+        <line x1="0" y1="122" x2="380" y2="122" stroke="white" stroke-width="2" stroke-dasharray="20,12"/>
+        <!-- station boxes -->
+        <rect x="20" y="95" width="60" height="28" rx="6" fill="white" stroke="#42A5F5" stroke-width="1.5"/>
+        <text x="50" y="113" text-anchor="middle" font-size="10" fill="#1565C0" font-family="sans-serif" font-weight="bold">京都駅</text>
+        <rect x="155" y="95" width="70" height="28" rx="6" fill="white" stroke="#66BB6A" stroke-width="1.5"/>
+        <text x="190" y="113" text-anchor="middle" font-size="10" fill="#2E7D32" font-family="sans-serif" font-weight="bold">国際会館</text>
+        <rect x="298" y="95" width="66" height="28" rx="6" fill="white" stroke="#FF7043" stroke-width="1.5"/>
+        <text x="331" y="113" text-anchor="middle" font-size="10" fill="#BF360C" font-family="sans-serif" font-weight="bold">貴船口🌿</text>
+        <!-- arrows -->
+        <text x="125" y="114" text-anchor="middle" font-size="18" fill="#42A5F5">→</text>
+        <text x="270" y="114" text-anchor="middle" font-size="18" fill="#66BB6A">→</text>
+        <!-- annotations -->
+        <text x="50" y="145" text-anchor="middle" font-size="9" fill="#555" font-family="sans-serif">地下鉄</text>
+        <text x="190" y="145" text-anchor="middle" font-size="9" fill="#555" font-family="sans-serif">🚋叡電</text>
+        <text x="331" y="145" text-anchor="middle" font-size="9" fill="#555" font-family="sans-serif">到着！</text>
+        <!-- clouds -->
+        <ellipse cx="140" cy="35" rx="28" ry="14" fill="white" opacity=".8"/>
+        <ellipse cx="165" cy="32" rx="20" ry="12" fill="white" opacity=".8"/>
+        <ellipse cx="250" cy="45" rx="22" ry="11" fill="white" opacity=".7"/>
+        <ellipse cx="272" cy="42" rx="16" ry="10" fill="white" opacity=".7"/>
+      </svg>`,
+
+    kibune: `
+      <svg viewBox="0 0 380 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+        <!-- sky -->
+        <rect width="380" height="180" fill="#E8F5E9" rx="14"/>
+        <rect width="380" height="90" fill="#B3E5FC" rx="14"/>
+        <!-- mountains -->
+        <polygon points="0,90 80,30 160,90" fill="#81C784"/>
+        <polygon points="80,90 170,20 260,90" fill="#66BB6A"/>
+        <polygon points="200,90 300,35 380,90" fill="#81C784"/>
+        <!-- trees on hills -->
+        <circle cx="130" cy="70" r="12" fill="#388E3C"/>
+        <circle cx="155" cy="65" r="10" fill="#43A047"/>
+        <circle cx="240" cy="68" r="11" fill="#388E3C"/>
+        <!-- ground -->
+        <rect y="90" width="380" height="90" fill="#C8E6C9"/>
+        <!-- river -->
+        <path d="M50,90 Q100,80 150,95 Q200,110 250,95 Q300,80 380,100 L380,130 Q300,115 250,130 Q200,145 150,130 Q100,115 50,125 Z" fill="#81D4FA" opacity=".8"/>
+        <path d="M60,105 Q120,95 180,110" stroke="white" stroke-width="1.5" fill="none" opacity=".5"/>
+        <path d="M200,115 Q260,100 320,115" stroke="white" stroke-width="1.5" fill="none" opacity=".5"/>
+        <!-- kawayuka platform -->
+        <rect x="120" y="108" width="140" height="8" rx="2" fill="#8D6E63"/>
+        <rect x="130" y="90" width="4" height="20" fill="#6D4C41"/>
+        <rect x="180" y="90" width="4" height="20" fill="#6D4C41"/>
+        <rect x="230" y="90" width="4" height="20" fill="#6D4C41"/>
+        <rect x="255" y="90" width="4" height="20" fill="#6D4C41"/>
+        <!-- table and people -->
+        <rect x="158" y="96" width="64" height="14" rx="4" fill="#FFCCBC"/>
+        <circle cx="150" cy="98" r="8" fill="#F48FB1"/>
+        <circle cx="230" cy="98" r="8" fill="#80DEEA"/>
+        <text x="185" y="107" text-anchor="middle" font-size="11">🍱</text>
+        <!-- label -->
+        <rect x="100" y="150" width="180" height="24" rx="8" fill="white" opacity=".85"/>
+        <text x="190" y="166" text-anchor="middle" font-size="12" fill="#00695C" font-family="sans-serif" font-weight="bold">貴船べにや 川床ランチ🌊</text>
+      </svg>`,
+
+    mitsui: `
+      <svg viewBox="0 0 380 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+        <!-- sky -->
+        <rect width="380" height="180" fill="#EDE7F6" rx="14"/>
+        <rect width="380" height="100" fill="#E8EAF6" rx="14"/>
+        <!-- ground -->
+        <rect y="130" width="380" height="50" fill="#D7CCC8"/>
+        <!-- road -->
+        <rect y="138" width="380" height="22" fill="#B0BEC5"/>
+        <line x1="0" y1="149" x2="380" y2="149" stroke="white" stroke-width="2" stroke-dasharray="18,10"/>
+        <!-- Nijo castle (left side) simple -->
+        <rect x="20" y="80" width="100" height="60" rx="4" fill="#BCAAA4"/>
+        <rect x="30" y="65" width="80" height="20" rx="2" fill="#A1887F"/>
+        <rect x="45" y="50" width="50" height="18" rx="2" fill="#8D6E63"/>
+        <!-- castle roof lines -->
+        <polygon points="25,80 70,62 115,80" fill="#6D4C41" opacity=".7"/>
+        <polygon points="35,65 70,50 105,65" fill="#6D4C41" opacity=".7"/>
+        <text x="70" y="155" text-anchor="middle" font-size="9" fill="#5D4037" font-family="sans-serif">二条城🏯</text>
+        <!-- hotel building -->
+        <rect x="220" y="55" width="110" height="85" rx="6" fill="white" stroke="#9575CD" stroke-width="2"/>
+        <!-- windows -->
+        <rect x="232" y="68" width="14" height="10" rx="2" fill="#B3E5FC"/>
+        <rect x="252" y="68" width="14" height="10" rx="2" fill="#B3E5FC"/>
+        <rect x="272" y="68" width="14" height="10" rx="2" fill="#B3E5FC"/>
+        <rect x="292" y="68" width="14" height="10" rx="2" fill="#B3E5FC"/>
+        <rect x="312" y="68" width="12" height="10" rx="2" fill="#B3E5FC"/>
+        <rect x="232" y="86" width="14" height="10" rx="2" fill="#B3E5FC"/>
+        <rect x="252" y="86" width="14" height="10" rx="2" fill="#B3E5FC"/>
+        <rect x="272" y="86" width="14" height="10" rx="2" fill="#B3E5FC"/>
+        <rect x="292" y="86" width="14" height="10" rx="2" fill="#B3E5FC"/>
+        <rect x="312" y="86" width="12" height="10" rx="2" fill="#B3E5FC"/>
+        <rect x="232" y="104" width="14" height="10" rx="2" fill="#FFF59D"/>
+        <rect x="252" y="104" width="14" height="10" rx="2" fill="#FFF59D"/>
+        <rect x="272" y="104" width="14" height="10" rx="2" fill="#FFF59D"/>
+        <rect x="292" y="104" width="14" height="10" rx="2" fill="#FFF59D"/>
+        <!-- hotel entrance -->
+        <rect x="258" y="118" width="34" height="22" rx="3" fill="#CE93D8"/>
+        <text x="275" y="132" text-anchor="middle" font-size="11">🚪</text>
+        <!-- gate -->
+        <rect x="238" y="105" width="5" height="30" fill="#8D6E63"/>
+        <rect x="317" y="105" width="5" height="30" fill="#8D6E63"/>
+        <rect x="238" y="105" width="84" height="6" rx="2" fill="#6D4C41"/>
+        <!-- label -->
+        <text x="275" y="155" text-anchor="middle" font-size="9" fill="#4A148C" font-family="sans-serif" font-weight="bold">THE MITSUI KYOTO✨</text>
+        <!-- stars -->
+        <text x="180" y="30" font-size="16">⭐</text>
+        <text x="155" y="50" font-size="11">✨</text>
+        <text x="200" y="45" font-size="13">🌟</text>
+      </svg>`,
+
+    kamogawa: `
+      <svg viewBox="0 0 380 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+        <!-- night sky -->
+        <rect width="380" height="180" fill="#1A237E" rx="14"/>
+        <rect width="380" height="110" fill="#283593" rx="14"/>
+        <!-- stars -->
+        <circle cx="40" cy="20" r="1.5" fill="white" opacity=".8"/>
+        <circle cx="80" cy="10" r="1" fill="white" opacity=".7"/>
+        <circle cx="130" cy="25" r="1.5" fill="white"/>
+        <circle cx="200" cy="15" r="1" fill="white" opacity=".8"/>
+        <circle cx="260" cy="8" r="1.5" fill="white" opacity=".9"/>
+        <circle cx="320" cy="22" r="1" fill="white" opacity=".6"/>
+        <circle cx="360" cy="12" r="1.5" fill="white" opacity=".8"/>
+        <!-- moon -->
+        <circle cx="330" cy="30" r="16" fill="#FFF9C4"/>
+        <circle cx="338" cy="25" r="13" fill="#283593"/>
+        <!-- Higashiyama silhouette -->
+        <polygon points="0,110 60,55 100,80 150,45 200,70 240,50 280,75 320,55 380,80 380,110" fill="#1A237E" opacity=".5"/>
+        <!-- ground/river bank -->
+        <rect y="110" width="380" height="70" fill="#37474F"/>
+        <!-- Kamo river -->
+        <rect y="118" width="380" height="35" fill="#1565C0" opacity=".8"/>
+        <!-- river shimmer -->
+        <line x1="0" y1="128" x2="380" y2="128" stroke="#82B1FF" stroke-width="1" opacity=".4"/>
+        <line x1="0" y1="138" x2="380" y2="138" stroke="#82B1FF" stroke-width="1" opacity=".3"/>
+        <!-- reflections on river -->
+        <line x1="190" y1="120" x2="190" y2="153" stroke="#FFE082" stroke-width="2" opacity=".5"/>
+        <line x1="310" y1="120" x2="310" y2="153" stroke="#EF9A9A" stroke-width="1.5" opacity=".4"/>
+        <!-- FUNATSURU building -->
+        <rect x="130" y="62" width="120" height="56" rx="4" fill="#263238"/>
+        <!-- 5-story pagoda-ish silhouette -->
+        <rect x="143" y="54" width="94" height="12" rx="2" fill="#37474F"/>
+        <rect x="152" y="46" width="76" height="12" rx="2" fill="#455A64"/>
+        <rect x="162" y="38" width="56" height="12" rx="2" fill="#546E7A"/>
+        <!-- lit windows -->
+        <rect x="143" y="70" width="16" height="10" rx="2" fill="#FFE082"/>
+        <rect x="165" y="70" width="16" height="10" rx="2" fill="#FFE082"/>
+        <rect x="187" y="70" width="16" height="10" rx="2" fill="#FFF59D"/>
+        <rect x="209" y="70" width="16" height="10" rx="2" fill="#FFE082"/>
+        <rect x="143" y="87" width="16" height="10" rx="2" fill="#FFCC02"/>
+        <rect x="165" y="87" width="16" height="10" rx="2" fill="#FFCC02"/>
+        <rect x="187" y="87" width="16" height="10" rx="2" fill="#FFE082"/>
+        <rect x="209" y="87" width="16" height="10" rx="2" fill="#FFCC02"/>
+        <!-- kawayuka deck over river -->
+        <rect x="130" y="115" width="120" height="7" rx="2" fill="#5D4037"/>
+        <rect x="138" y="110" width="4" height="12" fill="#4E342E"/>
+        <rect x="160" y="110" width="4" height="12" fill="#4E342E"/>
+        <rect x="182" y="110" width="4" height="12" fill="#4E342E"/>
+        <rect x="204" y="110" width="4" height="12" fill="#4E342E"/>
+        <rect x="240" y="110" width="4" height="12" fill="#4E342E"/>
+        <!-- dinner table on kawayuka -->
+        <ellipse cx="190" cy="113" rx="25" ry="6" fill="#FFCCBC" opacity=".9"/>
+        <text x="190" y="116" text-anchor="middle" font-size="12">🥂🍽</text>
+        <!-- label -->
+        <rect x="80" y="158" width="220" height="20" rx="7" fill="rgba(255,255,255,0.12)"/>
+        <text x="190" y="172" text-anchor="middle" font-size="11" fill="#FFE082" font-family="sans-serif" font-weight="bold">鴨川 川床ディナー🌙</text>
+      </svg>`,
+  };
+  return maps[type] || maps.shinkansen;
+}
+
+// ========== RENDER ==========
+let cur = 0;
+const total = steps.length;
+
+function render() {
+  const s = steps[cur];
+
+  // map
+  document.getElementById('map-box').innerHTML = buildMap(s.map);
+
+  // card
+  const timeLabel = s.timeTo ? `${s.timeFrom} 〜 ${s.timeTo}` : `${s.timeFrom}〜`;
+  document.getElementById('card-wrap').innerHTML = `
+    <div class="event-card">
+      <div class="card-bar" style="background:linear-gradient(90deg,${s.color},${s.color}99)"></div>
+      <div class="card-inner">
+        <div class="card-head">
+          <div class="card-icon">${s.icon}</div>
+          <div class="card-meta">
+            <div class="card-time" style="color:${s.color}">🕐 ${timeLabel}</div>
+            <div class="card-title">${s.title}</div>
+            <div class="card-sub">${s.sub}</div>
+          </div>
+        </div>
+        <div class="card-body">${s.body.replace(/\n/g,'<br>')}</div>
+        <div class="card-tags">
+          ${s.tags.map(t=>`<span class="tag" style="background:${t.bg};color:${t.col}">${t.label}</span>`).join('')}
+        </div>
+      </div>
+    </div>`;
+
+  // progress
+  document.getElementById('step-label').textContent = `${cur+1} / ${total}`;
+  document.getElementById('prog-fill').style.width = `${((cur+1)/total)*100}%`;
+
+  // dots
+  document.getElementById('dots').innerHTML = steps.map((_,i)=>
+    `<div class="dot ${i===cur?'active':i<cur?'done':''}" onclick="jump(${i})"></div>`
+  ).join('');
+
+  // buttons
+  document.getElementById('btn-back').disabled = cur===0;
+  const nb = document.getElementById('btn-next');
+  if(cur===total-1){
+    nb.textContent='🎂 完了！';
+    nb.className='btn-next gold';
+  } else {
+    nb.innerHTML='次へ ✨';
+    nb.className='btn-next';
+  }
+}
+
+const SAVE_KEY = 'kyoto_trip_step';
+function save() { try { localStorage.setItem(SAVE_KEY, cur); } catch(e) {} }
+
+function go(d) {
+  if(d===1 && cur===total-1){ document.getElementById('celebrate').classList.add('show'); return; }
+  cur = Math.max(0, Math.min(total-1, cur+d));
+  save(); render();
+}
+function jump(i){ cur=i; save(); render(); }
+function closeCel(){ document.getElementById('celebrate').classList.remove('show'); cur=0; save(); render(); }
+
+// 前回の位置を復元
+try {
+  const saved = parseInt(localStorage.getItem(SAVE_KEY));
+  if (!isNaN(saved) && saved >= 0 && saved < total) cur = saved;
+} catch(e) {}
+
+render();
+</script>
+</body>
+</html>
