@@ -61,6 +61,10 @@ body{
   box-shadow:0 4px 24px rgba(194,24,91,0.08);
 }
 .map-card svg{display:block;width:100%;}
+.map-hint{
+  text-align:center;font-size:11px;color:#C2185B;font-weight:700;
+  padding:8px 0 4px;background:rgba(194,24,91,0.05);
+}
 
 /* ── EVENT CARD ── */
 .ev-card{
@@ -73,7 +77,11 @@ body{
 .ev-accent{height:4px;}
 .ev-inner{padding:18px 20px 20px;}
 .ev-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:12px;}
-.ev-icon{font-size:40px;line-height:1;flex-shrink:0;}
+.ev-icon{
+  width:52px;height:52px;flex-shrink:0;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+}
+.ev-icon svg{width:30px;height:30px;}
 .ev-meta{flex:1;}
 .ev-title{
   font-family:'Shippori Mincho',serif; font-size:18px;font-weight:700;
@@ -177,6 +185,21 @@ body{
   padding:10px;background:rgba(194,24,91,0.08); border-radius:14px; display:none;
 }
 .pack-allDone.show{display:block;animation:popIn .4s cubic-bezier(.34,1.56,.64,1);}
+
+/* ── WEATHER SELECT ── */
+.weather-item{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  background:rgba(255,255,255,0.55); border:1.5px solid rgba(255,255,255,0.8);
+  border-radius:16px; padding:16px 14px; cursor:pointer; transition:all .25s;
+  -webkit-tap-highlight-color: transparent;
+}
+.weather-item:active{transform:scale(0.98);}
+.weather-item.selected{
+  background:rgba(194,24,91,0.1); border-color:rgba(194,24,91,0.4);
+  box-shadow:0 0 0 2px rgba(194,24,91,0.15);
+}
+.weather-item .pack-label{flex:none;color:#444;text-decoration:none;}
 .pack-intro{ font-size:12px;color:#888;line-height:1.7;text-align:center;margin-bottom:4px; }
 
 /* ── DAY DIVIDER ── */
@@ -185,17 +208,93 @@ body{
   display:inline-block; background:rgba(194,24,91,0.1);
   border-radius:20px;padding:3px 14px; font-size:10px;font-weight:700;color:#C2185B;letter-spacing:.1em;
 }
+
+/* ── COVER ── */
+.cover-wrap{
+  position:fixed; inset:0; z-index:5;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:linear-gradient(160deg,#FDEEF3 0%,#F6E8F5 35%,#E8F0FA 70%,#FFF6E8 100%);
+  overflow:hidden; padding:24px;
+}
+.cover-sky-deco{ position:absolute; inset:0; pointer-events:none; }
+.cover-confetti{
+  position:absolute; top:-20px; border-radius:2px;
+  animation:coverFall linear forwards;
+}
+@keyframes coverFall{
+  0%{ transform:translateY(0) rotate(0deg); opacity:0; }
+  8%{ opacity:1; }
+  100%{ transform:translateY(620px) rotate(540deg); opacity:.9; }
+}
+.cover-glow{
+  position:absolute; border-radius:50%; filter:blur(2px);
+  animation:coverTwinkle 2.4s ease-in-out infinite;
+}
+@keyframes coverTwinkle{
+  0%,100%{ opacity:.25; transform:scale(.8); }
+  50%{ opacity:.9; transform:scale(1.15); }
+}
+.cover-card{
+  position:relative; z-index:2; text-align:center;
+  display:flex; flex-direction:column; align-items:center; gap:14px;
+  animation:coverCardIn 1s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes coverCardIn{
+  0%{ opacity:0; transform:translateY(26px) scale(.92); }
+  100%{ opacity:1; transform:translateY(0) scale(1); }
+}
+.cover-eyebrow{
+  font-size:11px; font-weight:700; letter-spacing:.22em; color:#C2185B;
+  background:rgba(255,255,255,.6); padding:5px 16px; border-radius:20px;
+  animation:coverFadeUp .8s ease .2s both;
+}
+@keyframes coverFadeUp{ 0%{opacity:0;transform:translateY(10px);} 100%{opacity:1;transform:translateY(0);} }
+.cover-title{
+  font-family:'Shippori Mincho',serif; font-weight:700; color:#2a1f33;
+  font-size:30px; line-height:1.4; margin:2px 0;
+  animation:coverFadeUp .8s ease .35s both;
+}
+.cover-title em{
+  display:block; font-style:normal; font-size:15px; color:#A85B8F; letter-spacing:.05em; margin-top:4px;
+  font-family:'Zen Maru Gothic',sans-serif; font-weight:500;
+}
+.cover-date{
+  font-size:13px; color:#7a6878; background:rgba(255,255,255,.7);
+  padding:7px 20px; border-radius:30px; font-weight:600; letter-spacing:.03em;
+  animation:coverFadeUp .8s ease .5s both;
+}
+.cover-illust{ width:230px; max-width:78vw; animation:coverFadeUp .9s ease .55s both, coverFloat 3.4s ease-in-out .9s infinite; }
+@keyframes coverFloat{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-7px);} }
+.cover-btn{
+  margin-top:6px; border:none; cursor:pointer;
+  background:linear-gradient(135deg,#F2A0B5,#C2185B);
+  color:white; font-weight:700; font-size:15px; letter-spacing:.04em;
+  padding:14px 38px; border-radius:30px;
+  box-shadow:0 8px 22px rgba(194,24,91,.35);
+  animation:coverFadeUp .8s ease .7s both, coverPulse 2.2s ease-in-out 1.6s infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+.cover-btn:active{ transform:scale(.96); }
+@keyframes coverPulse{
+  0%,100%{ box-shadow:0 8px 22px rgba(194,24,91,.35); }
+  50%{ box-shadow:0 8px 28px rgba(194,24,91,.55); }
+}
+.cover-sub{
+  font-size:11px; color:#9a8a96; margin-top:2px;
+  animation:coverFadeUp .8s ease .85s both;
+}
 </style>
 </head>
+
 <body>
 
-<div class="hdr">
+<div class="hdr" style="display:none;">
   <div class="hdr-badge" id="hdr-badge">SURPRISE BIRTHDAY TRIP</div>
   <div class="hdr-title" id="hdr-title">旅のしおり🎁</div>
   <div class="hdr-date" id="hdr-date">2025年 6月 20日（金）〜21日（土）</div>
 </div>
 
-<div class="prog-wrap">
+<div class="prog-wrap" style="display:none;">
   <div class="prog-row"><span>旅のしおり</span><span id="step-lbl">1 / 11</span></div>
   <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
 </div>
@@ -204,7 +303,7 @@ body{
 
 <div class="main" id="main"></div>
 
-<div class="nav">
+<div class="nav" style="display:none;">
   <button class="btn-back" id="btn-back" onclick="go(-1)">◀</button>
   <button class="btn-next" id="btn-next" onclick="go(1)">次へ ✨</button>
 </div>
@@ -233,8 +332,8 @@ body{
 <div class="overlay cel-bg" id="cel-day1">
   <div class="ov-emoji">🎂</div>
   <div class="ov-title">DAY 1 完了！✨</div>
-  <div class="ov-body">
-    貴船の川床から、最高級スパ、<br>鴨川の夜風のフレンチまで。<br>最高の誕生日だったね💕
+  <div class="ov-body" id="cel-day1-body">
+    1日目おつかれ〜🌸<br>貴船の川床から最高級スパ、<br>鴨川の夜ディナーまで楽しんできたね💕
   </div>
   <button class="ov-btn cel-btn" onclick="closeOverlay('cel-day1')">🌸 DAY2へ進む</button>
 </div>
@@ -264,6 +363,27 @@ const packingItems = [
 ];
 
 // ══════════════════ MAP SVGs ══════════════════
+// ══════════════════ EVENT ICON BADGES (SVG, no emoji) ══════════════════
+function buildIcon(emoji, color){
+  const icons = {
+    '🚄': `<path d="M3 16h22a3 3 0 0 0 3-3v-3a3 3 0 0 0-3-3H10C6 7 3 10 3 14v2z" fill="${color}"/><circle cx="9" cy="22" r="2.2" fill="${color}"/><circle cx="21" cy="22" r="2.2" fill="${color}"/><rect x="11" y="9" width="4" height="4" rx="1" fill="white" opacity=".8"/><rect x="17" y="9" width="4" height="4" rx="1" fill="white" opacity=".8"/>`,
+    '🚋': `<rect x="4" y="8" width="22" height="14" rx="4" fill="${color}"/><rect x="8" y="11" width="5" height="5" rx="1" fill="white" opacity=".85"/><rect x="17" y="11" width="5" height="5" rx="1" fill="white" opacity=".85"/><circle cx="10" cy="24" r="2" fill="${color}"/><circle cx="20" cy="24" r="2" fill="${color}"/>`,
+    '🌊': `<path d="M3 14c2-3 5-3 7 0s5 3 7 0 5-3 7 0 5 3 6 0" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/><path d="M3 20c2-3 5-3 7 0s5 3 7 0 5-3 7 0 5 3 6 0" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>`,
+    '🏨': `<rect x="6" y="6" width="18" height="20" rx="2" fill="${color}"/><rect x="9" y="10" width="3" height="3" fill="white" opacity=".85"/><rect x="14" y="10" width="3" height="3" fill="white" opacity=".85"/><rect x="19" y="10" width="3" height="3" fill="white" opacity=".85"/><rect x="9" y="16" width="3" height="3" fill="white" opacity=".85"/><rect x="14" y="16" width="3" height="3" fill="white" opacity=".85"/><rect x="19" y="16" width="3" height="3" fill="white" opacity=".85"/><rect x="13" y="22" width="5" height="4" fill="white" opacity=".9"/>`,
+    '♨️': `<circle cx="15" cy="20" r="6" fill="none" stroke="${color}" stroke-width="2.5"/><path d="M11 13c-1-2 1-3 0-5" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round"/><path d="M15 13c-1-2 1-3 0-5" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round"/><path d="M19 13c-1-2 1-3 0-5" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round"/>`,
+    '🍣': `<ellipse cx="15" cy="19" rx="9" ry="4" fill="white" stroke="${color}" stroke-width="2"/><rect x="8" y="11" width="14" height="7" rx="3.5" fill="${color}"/>`,
+    '☔': `<path d="M6 14a9 9 0 0 1 18 0z" fill="${color}"/><line x1="15" y1="14" x2="15" y2="25" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/><path d="M15 25c-1.5 1-3 0.5-3-1.5" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/>`,
+    '🍜': `<ellipse cx="15" cy="20" rx="10" ry="5" fill="${color}"/><path d="M7 20c0-5 3.5-9 8-9s8 4 8 9" fill="none" stroke="${color}" stroke-width="2.2"/><path d="M11 8c0 1.5 1 1.5 1 3M15 7c0 1.5 1 1.5 1 3M19 8c0 1.5 1 1.5 1 3" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>`,
+    '💜': `<g fill="${color}"><circle cx="15" cy="11" r="3.4"/><circle cx="21" cy="14" r="3.4"/><circle cx="9" cy="14" r="3.4"/><circle cx="12" cy="20" r="3.4"/><circle cx="18" cy="20" r="3.4"/></g>`,
+    '🍳': `<circle cx="15" cy="16" r="9" fill="${color}" opacity=".25"/><circle cx="15" cy="16" r="5" fill="${color}"/>`,
+    '🚕': `<rect x="5" y="13" width="20" height="8" rx="3" fill="${color}"/><rect x="9" y="8" width="12" height="6" rx="2" fill="${color}"/><circle cx="10" cy="22" r="2.3" fill="white"/><circle cx="20" cy="22" r="2.3" fill="white"/>`,
+    '🧪': `<path d="M12 4h6M13 4v9l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V4" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 19h10" stroke="${color}" stroke-width="2" opacity=".6"/>`,
+    '🎁': `<rect x="6" y="13" width="18" height="12" rx="2" fill="${color}"/><rect x="6" y="9" width="18" height="5" rx="1.5" fill="${color}" opacity=".75"/><rect x="14" y="9" width="2.5" height="16" fill="white" opacity=".85"/><path d="M11 9c-2-3 1-6 4-3 3-3 6 0 4 3" fill="none" stroke="${color}" stroke-width="1.8"/>`,
+  };
+  const path = icons[emoji] || `<circle cx="15" cy="15" r="8" fill="${color}"/>`;
+  return `<svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">${path}</svg>`;
+}
+
 function buildMap(type){
   const maps = {
 
@@ -421,81 +541,74 @@ mystery_castle:`<svg viewBox="0 0 390 200" xmlns="http://www.w3.org/2000/svg">
   <circle cx="355" cy="64" r="11" fill="#E8D9EE" opacity=".7"/>
   <text x="355" y="69" text-anchor="middle" font-size="11" fill="#9F86AD">✦</text>
   <circle cx="200" cy="84" r="9" fill="#E0D6EC" opacity=".6"/>
-  <!-- mystery marker -->
-  <circle cx="290" cy="38" r="17" fill="#D8C3E0" opacity=".7"/>
-  <text x="290" y="44" text-anchor="middle" font-size="16" fill="#8A6A9C" font-family="sans-serif" font-weight="bold">？</text>
+  <!-- mystery marker, clickable -->
+  <g class="reveal-q" onclick="revealHotel()" style="cursor:pointer;">
+    <circle cx="290" cy="38" r="19" fill="#D8C3E0" opacity=".85"/>
+    <circle cx="290" cy="38" r="19" fill="none" stroke="#B89BC8" stroke-width="1.5" opacity=".6"/>
+    <text x="290" y="44" text-anchor="middle" font-size="17" fill="#6A4A7C" font-family="sans-serif" font-weight="bold">？</text>
+  </g>
 </svg>`,
 
 spa:`<svg viewBox="0 0 390 200" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="spabg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FDF4F7"/><stop offset="100%" stop-color="#F3ECF7"/>
+      <stop offset="0%" stop-color="#FDF0F5"/><stop offset="100%" stop-color="#EAF3F7"/>
     </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="38%" r="55%">
-      <stop offset="0%" stop-color="#F8BBD0" stop-opacity=".35"/><stop offset="100%" stop-color="transparent"/>
+    <radialGradient id="glow" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#F8C9DC" stop-opacity=".4"/><stop offset="100%" stop-color="transparent"/>
     </radialGradient>
-    <linearGradient id="towel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#F0E4EC"/>
+    <linearGradient id="waterspa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#BEE8EC"/><stop offset="100%" stop-color="#9FD6DD"/>
     </linearGradient>
   </defs>
   <rect width="390" height="200" fill="url(#spabg)" rx="20"/>
-  <ellipse cx="195" cy="80" rx="170" ry="100" fill="url(#glow)"/>
-  <!-- floating petals, flat shapes -->
-  <g transform="translate(56,44) rotate(15)" opacity=".6">
-    <ellipse rx="6" ry="3.5" fill="#F2C2D6"/><ellipse rx="6" ry="3.5" fill="#F2C2D6" transform="rotate(72)"/>
-    <ellipse rx="6" ry="3.5" fill="#F2C2D6" transform="rotate(144)"/><ellipse rx="6" ry="3.5" fill="#F2C2D6" transform="rotate(216)"/>
-    <ellipse rx="6" ry="3.5" fill="#F2C2D6" transform="rotate(288)"/>
+  <ellipse cx="195" cy="90" rx="180" ry="100" fill="url(#glow)"/>
+  <!-- round wooden bath tub, big & cute, centered -->
+  <ellipse cx="195" cy="150" rx="100" ry="18" fill="#E8C9A0" opacity=".5"/>
+  <ellipse cx="195" cy="120" rx="98" ry="58" fill="#F0DCC0"/>
+  <ellipse cx="195" cy="116" rx="86" ry="50" fill="url(#waterspa)"/>
+  <!-- water shimmer lines -->
+  <path d="M125,108 Q160,100 195,108 Q230,116 265,108" stroke="white" stroke-width="2.5" fill="none" opacity=".5"/>
+  <path d="M135,128 Q165,122 195,128 Q225,134 255,128" stroke="white" stroke-width="2" fill="none" opacity=".4"/>
+  <!-- tub rim highlight -->
+  <ellipse cx="195" cy="120" rx="98" ry="58" fill="none" stroke="#D9B98C" stroke-width="3" opacity=".6"/>
+  <!-- floating flower petals on water, cute & colorful -->
+  <g transform="translate(150,118) scale(0.8)">
+    <circle r="5" fill="#F2A8C2"/><circle cx="8" cy="-3" r="5" fill="#F7BFD4"/>
+    <circle cx="-8" cy="-3" r="5" fill="#F2A8C2"/><circle cx="4" cy="7" r="5" fill="#F7BFD4"/>
+    <circle cx="-4" cy="7" r="5" fill="#F2A8C2"/><circle r="3" fill="#FFE9A8"/>
   </g>
-  <g transform="translate(330,38) rotate(-10) scale(0.8)" opacity=".5">
-    <ellipse rx="6" ry="3.5" fill="#F2C2D6"/><ellipse rx="6" ry="3.5" fill="#F2C2D6" transform="rotate(72)"/>
-    <ellipse rx="6" ry="3.5" fill="#F2C2D6" transform="rotate(144)"/><ellipse rx="6" ry="3.5" fill="#F2C2D6" transform="rotate(216)"/>
-    <ellipse rx="6" ry="3.5" fill="#F2C2D6" transform="rotate(288)"/>
+  <g transform="translate(240,128) scale(0.6)">
+    <circle r="5" fill="#FFFFFF"/><circle cx="8" cy="-3" r="5" fill="#FCEFF5"/>
+    <circle cx="-8" cy="-3" r="5" fill="#FFFFFF"/><circle cx="4" cy="7" r="5" fill="#FCEFF5"/>
+    <circle cx="-4" cy="7" r="5" fill="#FFFFFF"/><circle r="3" fill="#FFE9A8"/>
   </g>
-  <g transform="translate(90,170) scale(0.65)" opacity=".4">
-    <ellipse rx="6" ry="3.5" fill="#E1BEE7"/><ellipse rx="6" ry="3.5" fill="#E1BEE7" transform="rotate(72)"/>
-    <ellipse rx="6" ry="3.5" fill="#E1BEE7" transform="rotate(144)"/><ellipse rx="6" ry="3.5" fill="#E1BEE7" transform="rotate(216)"/>
-    <ellipse rx="6" ry="3.5" fill="#E1BEE7" transform="rotate(288)"/>
+  <!-- rubber duck, cute mascot, no people -->
+  <g transform="translate(228,100)">
+    <ellipse cx="0" cy="4" rx="13" ry="9" fill="#FFD54F"/>
+    <circle cx="11" cy="-2" r="7" fill="#FFD54F"/>
+    <path d="M17,-2 L23,-1 L17,2 Z" fill="#F2A45A"/>
+    <circle cx="13" cy="-4" r="1.4" fill="#5C4A3F"/>
   </g>
-  <!-- center: rolled spa towel stack -->
-  <ellipse cx="195" cy="158" rx="58" ry="9" fill="#E8D8E4" opacity=".6"/>
-  <rect x="150" y="120" width="90" height="26" rx="13" fill="url(#towel)" stroke="#EAD9E6" stroke-width="1.5"/>
-  <rect x="158" y="96" width="74" height="24" rx="12" fill="url(#towel)" stroke="#EAD9E6" stroke-width="1.5"/>
-  <!-- orchid on towel -->
-  <g transform="translate(195,90)">
-    <ellipse cx="0" cy="0" rx="5" ry="9" fill="#CE93D8" transform="rotate(0)"/>
-    <ellipse cx="0" cy="0" rx="5" ry="9" fill="#CE93D8" transform="rotate(72)"/>
-    <ellipse cx="0" cy="0" rx="5" ry="9" fill="#CE93D8" transform="rotate(144)"/>
-    <ellipse cx="0" cy="0" rx="5" ry="9" fill="#BA68C8" transform="rotate(216)"/>
-    <ellipse cx="0" cy="0" rx="5" ry="9" fill="#BA68C8" transform="rotate(288)"/>
-    <circle cx="0" cy="0" r="3.5" fill="#FFF59D"/>
+  <!-- steam wisps rising softly, playful curls -->
+  <path d="M140,72 Q133,58 141,46 Q149,36 142,22" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+  <path d="M195,66 Q188,52 196,40 Q204,30 197,16" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+  <path d="M250,72 Q257,58 249,46 Q241,36 248,22" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+  <!-- little flowers decorating the scene -->
+  <g transform="translate(55,60) scale(0.9)">
+    <circle r="6" fill="#F7B8C6"/><circle cx="9" cy="-3" r="6" fill="#F2A8C2"/>
+    <circle cx="-9" cy="-3" r="6" fill="#F2A8C2"/><circle cx="5" cy="8" r="6" fill="#F2A8C2"/>
+    <circle cx="-5" cy="8" r="6" fill="#F7B8C6"/><circle r="3.5" fill="#FFE9A8"/>
   </g>
-  <!-- candle left -->
-  <g transform="translate(95,118)">
-    <rect x="-9" y="6" width="18" height="22" rx="3" fill="#FFFFFF" stroke="#EAD9E6" stroke-width="1.2"/>
-    <ellipse cx="0" cy="6" rx="9" ry="3" fill="#FFF3E0"/>
-    <path d="M0,-2 Q-3,-9 0,-14 Q3,-9 0,-2 Z" fill="#FFB74D"/>
-    <path d="M-1,-13 Q-2,-17 0,-20 Q2,-17 1,-13 Z" fill="#FFE0B2" opacity=".8"/>
+  <g transform="translate(335,58) scale(0.7)">
+    <circle r="6" fill="#A8D4D8"/><circle cx="9" cy="-3" r="6" fill="#BEE3E8"/>
+    <circle cx="-9" cy="-3" r="6" fill="#BEE3E8"/><circle cx="5" cy="8" r="6" fill="#BEE3E8"/>
+    <circle cx="-5" cy="8" r="6" fill="#A8D4D8"/><circle r="3.5" fill="#FFFFFF"/>
   </g>
-  <!-- candle right -->
-  <g transform="translate(295,116)">
-    <rect x="-8" y="8" width="16" height="20" rx="3" fill="#FFFFFF" stroke="#EAD9E6" stroke-width="1.2"/>
-    <ellipse cx="0" cy="8" rx="8" ry="2.6" fill="#FFF3E0"/>
-    <path d="M0,0 Q-3,-7 0,-12 Q3,-7 0,0 Z" fill="#FFB74D"/>
-  </g>
-  <!-- steam wisps rising softly -->
-  <path d="M150,95 Q145,82 151,70 Q157,60 152,48" fill="none" stroke="#E1BEE7" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
-  <path d="M240,93 Q245,80 239,68 Q233,58 238,46" fill="none" stroke="#E1BEE7" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
-  <!-- decorative stones -->
-  <ellipse cx="135" cy="148" rx="7" ry="4" fill="#D7CCC8"/>
-  <ellipse cx="148" cy="153" rx="5" ry="3" fill="#BCAAA4"/>
-  <ellipse cx="248" cy="150" rx="7" ry="4" fill="#D7CCC8"/>
-  <ellipse cx="238" cy="155" rx="5" ry="3" fill="#BCAAA4"/>
-  <!-- SPA wordmark, subtle -->
-  <text x="195" y="34" text-anchor="middle" font-size="22" font-family="Georgia,serif" font-weight="bold" fill="#AD7CB5" opacity=".22" letter-spacing="7">SPA</text>
-  <g transform="translate(60,80)" opacity=".5">
-    <path d="M0,-7 L2,-1 L8,0 L2,1 L0,7 L-2,1 L-8,0 L-2,-1 Z" fill="#D9A6CC"/>
-  </g>
-  <circle cx="335" cy="85" r="4" fill="#C9A8D8" opacity=".5"/>
+  <!-- sparkles -->
+  <circle cx="80" cy="155" r="3" fill="#F7B8C6" opacity=".7"/>
+  <circle cx="320" cy="160" r="2.5" fill="#9FD6DD" opacity=".7"/>
+  <circle cx="100" cy="40" r="2" fill="#FFE9A8" opacity=".7"/>
 </svg>`,
 
 kamogawa:`<svg viewBox="0 0 390 200" xmlns="http://www.w3.org/2000/svg">
@@ -513,15 +626,13 @@ kamogawa:`<svg viewBox="0 0 390 200" xmlns="http://www.w3.org/2000/svg">
   <circle cx="340" cy="34" r="18" fill="#FCEFC7" opacity=".9"/>
   <circle cx="349" cy="28" r="14" fill="#3B4A82"/>
   <polygon points="0,110 55,58 100,82 155,48 205,72 248,50 290,76 335,55 390,80 390,110" fill="#2C3A6B" opacity=".55"/>
-  <rect y="118" width="390" height="82" fill="#3F6FA8" opacity=".7"/>
-  <line x1="0" y1="130" x2="390" y2="130" stroke="#9CC2E8" stroke-width="1" opacity=".3"/>
-  <line x1="0" y1="145" x2="390" y2="145" stroke="#9CC2E8" stroke-width="1" opacity=".2"/>
-  <line x1="190" y1="120" x2="185" y2="168" stroke="#FCD98A" stroke-width="2.5" opacity=".4"/>
-  <line x1="210" y1="120" x2="215" y2="168" stroke="#FCD98A" stroke-width="1.5" opacity=".3"/>
+  <!-- street level -->
+  <rect y="118" width="390" height="82" fill="#3A4254"/>
+  <!-- small shopfront, noren style -->
   <rect x="110" y="60" width="170" height="68" rx="8" fill="#384358"/>
   <rect x="120" y="52" width="150" height="13" rx="5" fill="#444F66"/>
-  <rect x="134" y="42" width="122" height="13" rx="5" fill="#525D74"/>
   <rect x="148" y="32" width="94" height="13" rx="5" fill="#606B82"/>
+  <!-- warm lit windows -->
   <rect x="124" y="72" width="18" height="12" rx="3" fill="#FCD98A"/>
   <rect x="148" y="72" width="18" height="12" rx="3" fill="#FCD98A"/>
   <rect x="172" y="72" width="18" height="12" rx="3" fill="#FCEFC7"/>
@@ -532,26 +643,36 @@ kamogawa:`<svg viewBox="0 0 390 200" xmlns="http://www.w3.org/2000/svg">
   <rect x="172" y="92" width="18" height="12" rx="3" fill="#FCD98A"/>
   <rect x="196" y="92" width="18" height="12" rx="3" fill="#F6C667"/>
   <rect x="220" y="92" width="18" height="12" rx="3" fill="#F6C667"/>
-  <rect x="110" y="115" width="170" height="8" rx="3" fill="#6D5A4E"/>
-  <rect x="118" y="110" width="5" height="14" rx="2" fill="#5C4A3F"/>
-  <rect x="146" y="110" width="5" height="14" rx="2" fill="#5C4A3F"/>
-  <rect x="174" y="110" width="5" height="14" rx="2" fill="#5C4A3F"/>
-  <rect x="202" y="110" width="5" height="14" rx="2" fill="#5C4A3F"/>
-  <rect x="270" y="110" width="5" height="14" rx="2" fill="#5C4A3F"/>
-  <ellipse cx="195" cy="117" rx="30" ry="7" fill="#F4D4C4" opacity=".9"/>
-  <!-- champagne glasses, flat -->
-  <g transform="translate(170,98)">
-    <path d="M3,0 L13,0 L11,14 Q8,18 5,14 Z" fill="none" stroke="#E8DCC8" stroke-width="1.6"/>
-    <path d="M4,4 L12,4 L11,12 Q8,15 5,12 Z" fill="#F6E5B0" opacity=".85"/>
-    <line x1="8" y1="18" x2="8" y2="22" stroke="#E8DCC8" stroke-width="1.6"/>
+  <!-- noren -->
+  <rect x="170" y="100" width="40" height="20" rx="2" fill="#7A4A3D"/>
+  <line x1="183" y1="100" x2="183" y2="120" stroke="#5C3A30" stroke-width="1"/>
+  <line x1="197" y1="100" x2="197" y2="120" stroke="#5C3A30" stroke-width="1"/>
+  <!-- sushi counter, flat -->
+  <g transform="translate(140,138)">
+    <ellipse cx="55" cy="36" rx="65" ry="8" fill="#2A2F3D" opacity=".4"/>
+    <rect x="0" y="14" width="110" height="20" rx="5" fill="#5C4A3F"/>
+    <rect x="0" y="8" width="110" height="8" rx="3" fill="#7A6452"/>
+    <!-- nigiri pieces, flat shapes -->
+    <g transform="translate(18,-6)">
+      <rect x="0" y="6" width="20" height="9" rx="3" fill="#FFFFFF"/>
+      <rect x="2" y="0" width="16" height="8" rx="3" fill="#E8896E"/>
+    </g>
+    <g transform="translate(46,-6)">
+      <rect x="0" y="6" width="20" height="9" rx="3" fill="#FFFFFF"/>
+      <rect x="2" y="0" width="16" height="8" rx="3" fill="#D9788F"/>
+    </g>
+    <g transform="translate(74,-6)">
+      <rect x="0" y="6" width="20" height="9" rx="3" fill="#FFFFFF"/>
+      <rect x="2" y="0" width="16" height="8" rx="3" fill="#F2A45A"/>
+    </g>
   </g>
-  <g transform="translate(196,98)">
-    <path d="M3,0 L13,0 L11,14 Q8,18 5,14 Z" fill="none" stroke="#E8DCC8" stroke-width="1.6"/>
-    <path d="M4,4 L12,4 L11,12 Q8,15 5,12 Z" fill="#F6E5B0" opacity=".85"/>
-    <line x1="8" y1="18" x2="8" y2="22" stroke="#E8DCC8" stroke-width="1.6"/>
+  <!-- sake cup -->
+  <g transform="translate(295,148)">
+    <path d="M2,6 L18,6 L15,22 Q10,26 5,22 Z" fill="#FFFFFF" stroke="#D8D0C0" stroke-width="1.3"/>
   </g>
-  <circle cx="155" cy="113" r="3" fill="#FCD98A" opacity=".8"/>
-  <circle cx="235" cy="113" r="3" fill="#FCD98A" opacity=".8"/>
+  <!-- soft sparkle -->
+  <circle cx="80" cy="148" r="3" fill="#FCD98A" opacity=".7"/>
+  <circle cx="320" cy="60" r="2.5" fill="#FCEFC7" opacity=".6"/>
 </svg>`,
 
 breakfast_gym:`<svg viewBox="0 0 390 200" xmlns="http://www.w3.org/2000/svg">
@@ -733,16 +854,264 @@ souvenir_home:`<svg viewBox="0 0 390 200" xmlns="http://www.w3.org/2000/svg">
   <circle cx="50" cy="50" r="2.5" fill="#E9A6B4" opacity=".7"/>
 </svg>`,
 
+rainy_kyoto:`<svg viewBox="0 0 390 200" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="rainsky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#BEE3F0"/><stop offset="100%" stop-color="#E8F4FA"/>
+  </linearGradient></defs>
+  <rect width="390" height="200" fill="url(#rainsky)" rx="20"/>
+  <!-- five-story pagoda silhouette, soft background, Kyoto flavor -->
+  <g transform="translate(295,58)" opacity=".5">
+    <rect x="-3" y="62" width="6" height="40" fill="#A8B8C2"/>
+    <rect x="-22" y="84" width="44" height="14" rx="2" fill="#B8C6CE"/>
+    <polygon points="-28,84 0,72 28,84" fill="#A8B8C2"/>
+    <rect x="-18" y="65" width="36" height="13" rx="2" fill="#B8C6CE"/>
+    <polygon points="-24,65 0,54 24,65" fill="#A8B8C2"/>
+    <rect x="-14" y="48" width="28" height="12" rx="2" fill="#B8C6CE"/>
+    <polygon points="-19,48 0,38 19,48" fill="#A8B8C2"/>
+    <rect x="-10" y="32" width="20" height="11" rx="2" fill="#B8C6CE"/>
+    <polygon points="-14,32 0,23 14,32" fill="#A8B8C2"/>
+    <rect x="-6" y="18" width="12" height="9" rx="2" fill="#B8C6CE"/>
+    <polygon points="-9,18 0,10 9,18" fill="#A8B8C2"/>
+    <line x1="0" y1="10" x2="0" y2="0" stroke="#A8B8C2" stroke-width="2"/>
+    <circle cx="0" cy="-1" r="2" fill="#A8B8C2"/>
+  </g>
+  <!-- distant soft hills, Kyoto basin feel -->
+  <polygon points="0,100 60,80 130,98 130,150 0,150" fill="#C9DCC6" opacity=".5"/>
+  <polygon points="220,102 290,82 390,100 390,150 220,150" fill="#C9DCC6" opacity=".45"/>
+  <!-- bright fluffy clouds -->
+  <ellipse cx="110" cy="34" rx="44" ry="18" fill="#FFFFFF" opacity=".9"/>
+  <ellipse cx="150" cy="28" rx="30" ry="15" fill="#FFFFFF" opacity=".9"/>
+  <ellipse cx="290" cy="36" rx="38" ry="17" fill="#FFFFFF" opacity=".85"/>
+  <ellipse cx="320" cy="30" rx="24" ry="13" fill="#FFFFFF" opacity=".85"/>
+  <!-- soft rain drops, cheerful blue -->
+  <line x1="55" y1="56" x2="50" y2="74" stroke="#7FC4DD" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
+  <line x1="85" y1="54" x2="80" y2="72" stroke="#7FC4DD" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
+  <line x1="280" y1="58" x2="275" y2="76" stroke="#7FC4DD" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+  <line x1="310" y1="56" x2="305" y2="74" stroke="#7FC4DD" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+  <!-- ground, soft green -->
+  <rect y="150" width="390" height="50" fill="#D9ECDD"/>
+  <!-- puddle reflection -->
+  <ellipse cx="195" cy="172" rx="60" ry="8" fill="#BEE3E8" opacity=".6"/>
+  <!-- umbrella, rounded flat, bright pink -->
+  <g transform="translate(150,90)">
+    <path d="M40,0 Q0,0 0,40 Q14,28 28,40 Q40,28 52,40 Q66,28 80,40 Q80,0 40,0 Z" fill="#F2A0B5"/>
+    <rect x="38" y="38" width="4" height="38" rx="2" fill="#A88064"/>
+    <path d="M38,76 Q30,78 32,86" fill="none" stroke="#A88064" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- cute frog sitting under the umbrella, no people -->
+  <g transform="translate(195,148)">
+    <!-- body -->
+    <ellipse cx="0" cy="0" rx="22" ry="16" fill="#9FD68A"/>
+    <!-- eyes on top -->
+    <circle cx="-9" cy="-14" r="7" fill="#9FD68A"/>
+    <circle cx="9" cy="-14" r="7" fill="#9FD68A"/>
+    <circle cx="-9" cy="-15" r="4" fill="#FFFFFF"/>
+    <circle cx="9" cy="-15" r="4" fill="#FFFFFF"/>
+    <circle cx="-8" cy="-14" r="2.2" fill="#3E3128"/>
+    <circle cx="10" cy="-14" r="2.2" fill="#3E3128"/>
+    <!-- cheeks -->
+    <ellipse cx="-15" cy="2" rx="4" ry="2.6" fill="#F2C2C2" opacity=".7"/>
+    <ellipse cx="15" cy="2" rx="4" ry="2.6" fill="#F2C2C2" opacity=".7"/>
+    <!-- smile -->
+    <path d="M-8,5 Q0,10 8,5" stroke="#5C8F4A" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- little feet -->
+    <ellipse cx="-14" cy="14" rx="6" ry="3" fill="#8AC477"/>
+    <ellipse cx="14" cy="14" rx="6" ry="3" fill="#8AC477"/>
+  </g>
+  <!-- small rain boots beside, cheerful colors -->
+  <g transform="translate(108,150)">
+    <path d="M0,0 L14,0 L14,22 Q14,28 8,28 L2,28 Q-2,28 -2,24 L-2,10 Q-2,4 0,0 Z" fill="#7FC4DD"/>
+  </g>
+  <g transform="translate(270,150)">
+    <path d="M0,0 L14,0 L14,22 Q14,28 8,28 L2,28 Q-2,28 -2,24 L-2,10 Q-2,4 0,0 Z" fill="#F2A0B5"/>
+  </g>
+  <!-- sparkle accents -->
+  <circle cx="60" cy="110" r="2.5" fill="#FFE9A8" opacity=".8"/>
+  <circle cx="330" cy="100" r="2" fill="#F7B8C6" opacity=".7"/>
+</svg>`,
+
+soba:`<svg viewBox="0 0 390 200" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="sobabg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#FFF3E0"/><stop offset="100%" stop-color="#FFFBF2"/>
+  </linearGradient></defs>
+  <rect width="390" height="200" fill="url(#sobabg)" rx="20"/>
+  <!-- soft sun glow -->
+  <circle cx="340" cy="42" r="26" fill="#FFE0A3" opacity=".55"/>
+  <!-- cute noren shopfront, light wood tones -->
+  <rect x="55" y="62" width="280" height="80" rx="14" fill="#FFFFFF"/>
+  <rect x="55" y="62" width="280" height="20" rx="10" fill="#F2B880"/>
+  <!-- noren, pastel -->
+  <rect x="165" y="80" width="60" height="34" rx="4" fill="#9FCBA8"/>
+  <line x1="178" y1="80" x2="178" y2="114" stroke="#86B790" stroke-width="1"/>
+  <line x1="192" y1="80" x2="192" y2="114" stroke="#86B790" stroke-width="1"/>
+  <line x1="206" y1="80" x2="206" y2="114" stroke="#86B790" stroke-width="1"/>
+  <text x="195" y="102" text-anchor="middle" font-size="14" fill="#FFFFFF" font-family="serif">蕎麦</text>
+  <!-- round paper lanterns, pastel pink -->
+  <circle cx="100" cy="96" r="16" fill="#F7B8C6"/>
+  <rect x="96" y="78" width="8" height="6" rx="2" fill="#D89AA8"/>
+  <circle cx="290" cy="96" r="16" fill="#F7B8C6"/>
+  <rect x="286" y="78" width="8" height="6" rx="2" fill="#D89AA8"/>
+  <!-- cute soba bowl, light & rounded -->
+  <g transform="translate(150,118)">
+    <ellipse cx="45" cy="44" rx="58" ry="10" fill="#F2E0C4" opacity=".5"/>
+    <path d="M0,14 L90,14 L78,42 Q45,54 12,42 Z" fill="#FBEAD8"/>
+    <ellipse cx="45" cy="14" rx="45" ry="9" fill="#F7DDBE"/>
+    <ellipse cx="45" cy="11" rx="36" ry="6.5" fill="#E8B96E"/>
+    <!-- noodle swirls -->
+    <path d="M18,10 Q28,4 38,10" stroke="#FFF8EC" stroke-width="2.5" fill="none" opacity=".9"/>
+    <path d="M38,11 Q50,4 62,11" stroke="#FFF8EC" stroke-width="2.5" fill="none" opacity=".9"/>
+    <!-- tempura, golden and cheerful -->
+    <ellipse cx="65" cy="6" rx="11" ry="7" fill="#F6C667"/>
+    <ellipse cx="65" cy="6" rx="11" ry="7" fill="none" stroke="#E8A94A" stroke-width="1.2" opacity=".5"/>
+    <!-- green onion bits -->
+    <circle cx="28" cy="8" r="2" fill="#9FCBA8"/>
+    <circle cx="50" cy="6" r="2" fill="#9FCBA8"/>
+  </g>
+  <!-- soft steam, cheerful -->
+  <path d="M195,116 Q189,102 196,90" fill="none" stroke="#F2D9B8" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  <path d="M210,116 Q216,102 209,90" fill="none" stroke="#F2D9B8" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+  <!-- sparkles -->
+  <circle cx="345" cy="80" r="3" fill="#F7B8C6" opacity=".8"/>
+  <circle cx="50" cy="50" r="2.5" fill="#9FCBA8" opacity=".7"/>
+  <circle cx="320" cy="56" r="2" fill="#F6C667" opacity=".7"/>
+</svg>`,
+
+hydrangea:`<svg viewBox="0 0 390 200" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="hydsky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#D7E3DA"/><stop offset="100%" stop-color="#EEF2EA"/>
+  </linearGradient></defs>
+  <rect width="390" height="200" fill="url(#hydsky)" rx="20"/>
+  <!-- soft hill -->
+  <polygon points="0,200 0,90 390,90 390,200" fill="#DCE8DC"/>
+  <!-- stone steps suggestion -->
+  <rect x="160" y="150" width="70" height="10" rx="3" fill="#C8BBA8" opacity=".6"/>
+  <rect x="150" y="165" width="90" height="12" rx="3" fill="#C8BBA8" opacity=".6"/>
+  <rect x="140" y="182" width="110" height="14" rx="3" fill="#C8BBA8" opacity=".6"/>
+  <!-- hydrangea bushes, clusters of small flower-puffs -->
+  <g transform="translate(60,110)">
+    <circle cx="0" cy="0" r="5" fill="#A7C4E0"/><circle cx="9" cy="-4" r="5" fill="#9FBEDB"/>
+    <circle cx="-9" cy="-3" r="5" fill="#B6CEE6"/><circle cx="5" cy="7" r="5" fill="#9FBEDB"/>
+    <circle cx="-6" cy="8" r="5" fill="#A7C4E0"/><circle cx="0" cy="-9" r="4.5" fill="#B6CEE6"/>
+  </g>
+  <g transform="translate(105,128)">
+    <circle cx="0" cy="0" r="6" fill="#CDA8D6"/><circle cx="10" cy="-5" r="6" fill="#C194CC"/>
+    <circle cx="-10" cy="-4" r="6" fill="#D6BCDD"/><circle cx="5" cy="8" r="6" fill="#C194CC"/>
+    <circle cx="-7" cy="9" r="6" fill="#CDA8D6"/><circle cx="0" cy="-10" r="5.5" fill="#D6BCDD"/>
+  </g>
+  <g transform="translate(290,118)">
+    <circle cx="0" cy="0" r="5.5" fill="#A7C4E0"/><circle cx="9" cy="-5" r="5.5" fill="#B6CEE6"/>
+    <circle cx="-9" cy="-4" r="5.5" fill="#9FBEDB"/><circle cx="5" cy="7" r="5.5" fill="#B6CEE6"/>
+    <circle cx="-6" cy="8" r="5.5" fill="#A7C4E0"/>
+  </g>
+  <g transform="translate(330,135)">
+    <circle cx="0" cy="0" r="6" fill="#CDA8D6"/><circle cx="10" cy="-5" r="6" fill="#D6BCDD"/>
+    <circle cx="-9" cy="-4" r="6" fill="#C194CC"/><circle cx="5" cy="8" r="6" fill="#D6BCDD"/>
+  </g>
+  <g transform="translate(200,108)">
+    <circle cx="0" cy="0" r="6.5" fill="#9FBEDB"/><circle cx="11" cy="-5" r="6.5" fill="#A7C4E0"/>
+    <circle cx="-11" cy="-4" r="6.5" fill="#B6CEE6"/><circle cx="6" cy="9" r="6.5" fill="#A7C4E0"/>
+    <circle cx="-8" cy="10" r="6.5" fill="#9FBEDB"/><circle cx="0" cy="-11" r="6" fill="#B6CEE6"/>
+  </g>
+  <!-- leaves -->
+  <ellipse cx="60" cy="125" rx="9" ry="5" fill="#8FB088" transform="rotate(20 60 125)"/>
+  <ellipse cx="290" cy="133" rx="9" ry="5" fill="#8FB088" transform="rotate(-15 290 133)"/>
+  <ellipse cx="200" cy="123" rx="10" ry="5.5" fill="#8FB088" transform="rotate(10 200 123)"/>
+  <!-- soft drizzle -->
+  <line x1="80" y1="50" x2="76" y2="65" stroke="#B7C7C0" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+  <line x1="260" y1="46" x2="256" y2="61" stroke="#B7C7C0" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+  <line x1="320" y1="55" x2="316" y2="70" stroke="#B7C7C0" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+</svg>`,
+
+byodoin_matcha:`<svg viewBox="0 0 390 200" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="byosky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#E8F2FF"/><stop offset="100%" stop-color="#FFF6EC"/>
+  </linearGradient></defs>
+  <rect width="390" height="200" fill="url(#byosky)" rx="20"/>
+  <!-- soft sun -->
+  <circle cx="335" cy="36" r="22" fill="#FFE2A8" opacity=".6"/>
+  <!-- pond, cheerful blue -->
+  <ellipse cx="160" cy="158" rx="150" ry="20" fill="#BEE3F0" opacity=".75"/>
+  <!-- Byodoin Phoenix Hall, simplified flat silhouette, pastel & cute -->
+  <g transform="translate(45,70)">
+    <!-- side wings -->
+    <rect x="-30" y="46" width="50" height="32" rx="8" fill="#FBEAD8"/>
+    <polygon points="-34,46 -5,30 24,46" fill="#F2C9A0"/>
+    <rect x="190" y="46" width="50" height="32" rx="8" fill="#FBEAD8"/>
+    <polygon points="186,46 215,30 244,46" fill="#F2C9A0"/>
+    <!-- center hall -->
+    <rect x="20" y="36" width="180" height="42" rx="8" fill="#FFF8EE"/>
+    <polygon points="14,36 110,12 206,36" fill="#F2C9A0"/>
+    <polygon points="36,18 110,0 184,18" fill="#F7DDBE"/>
+    <!-- phoenix ornament, gold -->
+    <ellipse cx="110" cy="8" rx="7" ry="4" fill="#F2C265"/>
+    <!-- pillars, soft coral -->
+    <rect x="38" y="78" width="6" height="16" rx="2" fill="#E8A678"/>
+    <rect x="72" y="78" width="6" height="16" rx="2" fill="#E8A678"/>
+    <rect x="106" y="78" width="6" height="16" rx="2" fill="#E8A678"/>
+    <rect x="140" y="78" width="6" height="16" rx="2" fill="#E8A678"/>
+    <rect x="174" y="78" width="6" height="16" rx="2" fill="#E8A678"/>
+  </g>
+  <!-- reflection -->
+  <ellipse cx="160" cy="166" rx="110" ry="8" fill="#FFF8EE" opacity=".4"/>
+  <!-- water lilies, cute -->
+  <ellipse cx="80" cy="162" rx="12" ry="4" fill="#9FCBA8" opacity=".7"/>
+  <ellipse cx="250" cy="160" rx="12" ry="4" fill="#9FCBA8" opacity=".7"/>
+  <!-- matcha sweets, right side, bright -->
+  <g transform="translate(290,104)">
+    <ellipse cx="30" cy="70" rx="48" ry="9" fill="#F2D9B8" opacity=".4"/>
+    <rect x="-8" y="44" width="76" height="26" rx="13" fill="#FFFFFF"/>
+    <!-- matcha parfait glass, cheerful -->
+    <path d="M14,0 L46,0 L40,38 Q30,44 20,38 Z" fill="none" stroke="#D8C9A8" stroke-width="2"/>
+    <path d="M17,10 L43,10 L38,36 Q30,41 22,36 Z" fill="#A8D4A0"/>
+    <circle cx="30" cy="10" r="9" fill="#8FC788"/>
+    <circle cx="30" cy="5" r="4.5" fill="#FFFFFF"/>
+    <circle cx="22" cy="8" r="1.8" fill="#FFFFFF" opacity=".8"/>
+  </g>
+  <!-- soft sparkles instead of rain -->
+  <circle cx="60" cy="44" r="2.5" fill="#F7B8C6" opacity=".7"/>
+  <circle cx="345" cy="80" r="2.2" fill="#9FCBA8" opacity=".6"/>
+  <circle cx="200" cy="38" r="2" fill="#F6C667" opacity=".6"/>
+</svg>`,
+
   };
   return maps[type] || maps.shinkansen;
 }
 
 // ══════════════════ STEPS DATA ══════════════════
-// type: 'packing' | 'event' | 'divider'
-const steps = [
-  { type:'packing' },
+// type: 'packing' | 'weather' | 'event' | 'divider'
 
-  // ───── DAY 1 ─────
+// ── DAY1 共通の後半（SPA・ディナー）──
+const day1Common = [
+  { type:'event', day:1, headerTitle:'京都バースデー旅 DAY 1',
+    ev:{ icon:'♨️', accentColor:'#EC407A', title:'✨ 今日のメインイベント ✨', sub:'人生初のスパ体験へ — MITSUI SPA',
+      body:'ずっと行きたいって言ってたスパ、\nついに初体験🎊\nミシュランガイドにも選ばれた、\n世界トップクラスの本格スパ。\n二条城を望む非日常の空間で\n2時間たっぷり癒されてきて〜♨️',
+      tags:[{label:'🎊 人生初スパ！',bg:'#FCE4EC',col:'#880E4F'},{label:'ミシュラン選出✨',bg:'#F3E5F5',col:'#6A1B9A'},{label:'2時間💆',bg:'#E8F5E9',col:'#2E7D32'}] },
+    map:'spa', mapLink:'https://www.hotelthemitsui.com/ja/kyoto/', mapLinkLabel:'HOTEL THE MITSUI KYOTOの公式HPを見る' },
+
+  { type:'event', day:1, headerTitle:'京都バースデー旅 DAY 1',
+    ev:{ icon:'🚕', accentColor:'#FF7043', title:'夜のお楽しみへ🌙', sub:'タクシーで15分、さてどこへ…？',
+      body:'タクシーで夜の街をドライブ🚕\nお腹もすいてきたし、\n今夜はどんなお店に連れて行ってくれるんだろう…🤭\n楽しみにしておいてね💕',
+      tags:[] },
+    map:'mystery_afternoon' },
+
+  { type:'event', day:1, headerTitle:'京都バースデー旅 DAY 1',
+    ev:{ icon:'🍣', accentColor:'#FF7043', title:'鮨いい村でした！🎊', sub:'出町柳の隠れ家寿司店',
+      body:'連れてこられたのは、出町柳の路地に\nひっそり佇む小さなお寿司屋さん🍣\n東京の名店で長年腕を磨いた大将が、\n天然魚と宮城県産の有機米で握る一貫を。\nカウンター12席だけの落ち着いた空間で、\n誕生日ディナーを楽しんできて🎂',
+      tags:[] },
+    map:'kamogawa', mapLink:'https://sushi-iimura.owst.jp/', mapLinkLabel:'鮨いい村の公式HPを見る', revealOnLeave:'cel-day1' },
+];
+
+// ── ホテル演出の本体（？マークでreveal）──
+const hotelRevealData = {
+  title:'HOTEL THE MITSUI KYOTO',
+  sub:'世界遺産・二条城のそば',
+  body:'世界遺産・二条城のすぐそば、\n250年以上前は三井総領家の邸宅があった\n由緒ある場所に建つ、京都屈指の最高級ホテル✨\n江戸時代から残る門が、出迎えてくれるよ。',
+  link:'https://www.hotelthemitsui.com/ja/kyoto/',
+  linkLabel:'HOTEL THE MITSUI KYOTOの公式HPを見る'
+};
+
+// ── DAY1 晴れプラン（前半：新幹線〜貴船）──
+const day1Sunny = [
   { type:'event', day:1, headerTitle:'旅のしおり🎁',
     ev:{ icon:'🚄', accentColor:'#42A5F5', title:'いざ、出発！', sub:'目的地はまだヒミツ🤫',
       body:'新幹線に乗って、どこかへ出発！\nどこに連れて行かれるんだろう…🤭\n長い1日になるから、ゆっくり寝ておいてね😴💤',
@@ -751,7 +1120,7 @@ const steps = [
 
   { type:'event', day:1, headerTitle:'京都バースデー旅 DAY 1',
     ev:{ icon:'🚋', accentColor:'#66BB6A', title:'どこへ行くの？🌿', sub:'山の方へ…どんどん緑が深くなる',
-      body:'到着したら、地下鉄に乗ってさらに移動。\n途中でレトロな小さな電車に乗り換えて🚋\nどんどん山の緑が深くなっていく…\nいったいどこに連れて行かれるんだろう？',
+      body:'到着したら、地下鉄に乗ってさらに移動。\n途中でレトロな小さな電車に乗り換えて🚋\nどんどん山の緑が深くなっていく…\nどこ行くんだろうね〜🤔',
       tags:[{label:'🚋 レトロな電車',bg:'#E8F5E9',col:'#2E7D32'},{label:'山の奥へ…🌿',bg:'#FFF8E1',col:'#E65100'}] },
     map:'mystery_mountain' },
 
@@ -759,32 +1128,65 @@ const steps = [
     ev:{ icon:'🌊', accentColor:'#26A69A', title:'貴船の川床でした！🎊', sub:'清流の真上でランチ🍱',
       body:'連れてこられたのは…貴船の川床！\n川の真上に板を渡した特別な席で、\n京の夏ならではの涼しさと料理を堪能して🏔\n市内より約10℃も涼しいよ🌿',
       tags:[{label:'川床ランチ🌊',bg:'#E0F2F1',col:'#00695C'},{label:'市内より-10℃',bg:'#E8F5E9',col:'#388E3C'},{label:'予約済み✔',bg:'#FCE4EC',col:'#C2185B'}] },
-    map:'kibune' },
+    map:'kibune', mapLink:'https://kibune-beniya.jp/', mapLinkLabel:'貴船べにやの公式HPを見る' },
 
   { type:'event', day:1, headerTitle:'京都バースデー旅 DAY 1',
-    ev:{ icon:'🏨', accentColor:'#AB47BC', title:'次の目的地へ🏨', sub:'今夜のお宿はどこ…？',
-      body:'世界遺産のお城のすぐそば、\n歴史ある門をくぐって到着✨\n250年以上の歴史を持つ場所に建つ\n京都屈指の最高級ホテル。\nチェックインしたら、今日の本命へ！',
-      tags:[{label:'どこのホテル？🤭',bg:'#F3E5F5',col:'#6A1B9A'},{label:'世界遺産のそば✨',bg:'#FFF8E1',col:'#E65100'}] },
-    map:'mystery_castle' },
+    ev:{ icon:'🏨', accentColor:'#AB47BC', title:'次の目的地へ🏨', sub:'今夜のお宿はどこ…？タップして見てみて',
+      body:'世界遺産のお城のすぐそば、\n歴史ある門をくぐって到着✨\n今夜のお宿、気になるよね…\nイラストの？マークをタップしてみて👆',
+      tags:[] },
+    map:'mystery_castle', clickReveal:hotelRevealData },
+
+  ...day1Common,
+];
+
+// ── DAY1 雨プラン（前半：京都着〜宇治観光）──
+const day1Rainy = [
+  { type:'event', day:1, headerTitle:'旅のしおり🎁',
+    ev:{ icon:'🚄', accentColor:'#42A5F5', title:'いざ、出発！', sub:'目的地はまだヒミツ🤫',
+      body:'新幹線に乗って、どこかへ出発！\nどこに連れて行かれるんだろう…🤭\n長い1日になるから、ゆっくり寝ておいてね😴💤',
+      tags:[{label:'🚄 のぞみ',bg:'#E3F2FD',col:'#1565C0'},{label:'目的地ヒミツ🤫',bg:'#FCE4EC',col:'#C2185B'}] },
+    map:'shinkansen', revealOnLeave:'sur-kyoto' },
 
   { type:'event', day:1, headerTitle:'京都バースデー旅 DAY 1',
-    ev:{ icon:'♨️', accentColor:'#EC407A', title:'✨ 今日のメインイベント ✨', sub:'人生初のスパ体験へ — MITSUI SPA',
-      body:'ずっと行きたいって言ってたスパ、\nついに初体験🎊\nミシュランガイドにも選ばれた、\n世界トップクラスの本格スパ。\n二条城を望む非日常の空間で\n2時間半まるごとリラックスしてね💕',
-      tags:[{label:'🎊 人生初スパ！',bg:'#FCE4EC',col:'#880E4F'},{label:'ミシュラン選出✨',bg:'#F3E5F5',col:'#6A1B9A'},{label:'2時間半💆',bg:'#E8F5E9',col:'#2E7D32'}] },
-    map:'spa' },
+    ev:{ icon:'☔', accentColor:'#7FA8C2', title:'京都駅に到着☔', sub:'11:00ごろ、雨の京都へ',
+      body:'雨の京都に到着〜☔\n雨に濡れた景色もまた風情があるよね。\nお腹空いたし、まずはランチに向かおう〜',
+      tags:[] },
+    map:'rainy_kyoto' },
 
   { type:'event', day:1, headerTitle:'京都バースデー旅 DAY 1',
-    ev:{ icon:'🥂', accentColor:'#FF7043', title:'夜のお楽しみへ🌙', sub:'タクシーで15分、さてどこへ…？',
-      body:'タクシーで夜の街をドライブ🚕\n連れてこられたのは、\n川のほとりに灯りがともる特別なお店。\n今夜は最高の誕生日ディナーを楽しんで🎂\n乾杯しようね🥂',
-      tags:[{label:'どこに連れてくの？🤭',bg:'#FBE9E7',col:'#BF360C'},{label:'川沿い🌙',bg:'#FFF8E1',col:'#E65100'},{label:'🎂 お誕生日ディナー',bg:'#FCE4EC',col:'#C2185B'}] },
-    map:'kamogawa', revealOnLeave:'cel-day1' },
+    ev:{ icon:'🍜', accentColor:'#C9A876', title:'権太呂本店でランチ', sub:'錦市場近くの老舗そば処',
+      body:'数寄屋造りの落ち着いた空間で、\n京都の地下水で取った出汁が自慢のお店。\n名物の権太呂鍋やお蕎麦で\nあったまろう〜🍵',
+      tags:[] },
+    map:'soba', mapLink:'https://tabelog.com/kyoto/A2601/A260202/26001546/' },
 
+  { type:'event', day:1, headerTitle:'京都バースデー旅 DAY 1',
+    ev:{ icon:'🏨', accentColor:'#AB47BC', title:'ホテルで荷物おろし', sub:'いったんチェックイン、タップして見てみて',
+      body:'お昼を食べたら、ホテルへ向かって\nいったん荷物を置いてこよう🧳\nどんなホテルか気になるよね…\nイラストの？マークをタップしてみて👆',
+      tags:[] },
+    map:'mystery_castle', clickReveal:hotelRevealData },
+
+  { type:'event', day:1, headerTitle:'京都バースデー旅 DAY 1',
+    ev:{ icon:'💜', accentColor:'#9FBEDB', title:'三室戸寺で紫陽花', sub:'あじさい寺で雨の似合う景色',
+      body:'2万株のあじさいが咲き誇る「あじさい寺」へ🌧\n雨に濡れた紫陽花は、晴れの日より\nしっとり美しいと言われてるよ。\nハート型のあじさいも探してみて💜',
+      tags:[] },
+    map:'hydrangea', mapLink:'https://www.mimurotoji.com/', mapLinkLabel:'三室戸寺の公式HPを見る' },
+
+  { type:'event', day:1, headerTitle:'京都バースデー旅 DAY 1',
+    ev:{ icon:'🍵', accentColor:'#8BAE6E', title:'平等院 ＆ 抹茶でひと休み', sub:'世界遺産と宇治抹茶',
+      body:'10円玉でおなじみ、世界遺産「平等院」へ🏯\n雨の日は人も少なくてゆったり拝観できるよ。\n宇治は抹茶の聖地でもあるから、\n近くの甘味処で抹茶スイーツもいいかもね🍵\n（人気店は混みやすいから並びすぎない所を探そう）',
+      tags:[] },
+    map:'byodoin_matcha', mapLink:'https://www.byodoin.or.jp/', mapLinkLabel:'平等院の公式HPを見る' },
+
+  ...day1Common,
+];
+
+// ── DAY 2（共通）──
+const day2 = [
   { type:'divider', day:2 },
 
-  // ───── DAY 2 ─────
   { type:'event', day:2, headerTitle:'京都バースデー旅 DAY 2',
     ev:{ icon:'🍳', accentColor:'#FFB300', title:'朝ごはん＆ジムで運動', sub:'〜12:00 ゆっくり朝の時間',
-      body:'お腹を満たしてから、軽く体を動かそう🏋️\n走るならランニングシューズを忘れずに👟\n午後に向けて、エネルギーを充電しておいてね！',
+      body:'朝ごはん食べたら、軽く体動かそう🏋️\n走るならランニングシューズ忘れずに👟\nのんびり過ごしてね〜',
       tags:[{label:'🍳 朝食',bg:'#FFF3E0',col:'#E65100'},{label:'🏋️ ジムでひと汗',bg:'#ECEFF1',col:'#37474F'},{label:'〜12:00',bg:'#FCE4EC',col:'#C2185B'}] },
     map:'breakfast_gym' },
 
@@ -798,20 +1200,41 @@ const steps = [
     ev:{ icon:'🧪', accentColor:'#2E7D32', title:'My Sake World 御池別邸でした！🎊', sub:'自分だけの日本酒をブレンド',
       body:'「酒」の暖簾をくぐって、古民家の奥へ🍶\nカウンターにはメスシリンダーやスポイトが並ぶ、\n実験室みたいな空間が広がってるよ。\n12種類の銘酒から3つを選んでブレンドし、\n世界に一つだけの「My Sake」を作ろう✨\n完成したお酒は、後日家に届くよ🎁',
       tags:[] },
-    map:'sake' },
+    map:'sake', mapLink:'https://select-type.com/p/mysakeworld-oike', mapLinkLabel:'My Sake Worldの公式HPを見る' },
 
   { type:'event', day:2, headerTitle:'京都バースデー旅 DAY 2',
     ev:{ icon:'🎁', accentColor:'#EC407A', title:'最後にお土産タイム🛍️', sub:'京都駅でお買い物 → 帰宅',
-      body:'ブレンドした日本酒を抱えて、京都駅へ🚉\n最後はお土産探しでもうひと盛り上がり！\n\n帰りの新幹線では、今日撮った写真を見返しながら\nゆっくり過ごそう📷\n次はどこに行こうか、なんて話すのも楽しいね💕',
+      body:'ブレンドした日本酒持って、京都駅へ🚉\n最後はお土産探ししよ〜！\n\n帰りの新幹線は写真見返したりしながら\nゆっくり過ごそう📷\n次どこ行く？って話すのも楽しいよね💕',
       tags:[{label:'🛍️ お土産探し',bg:'#FCE4EC',col:'#C2185B'},{label:'🚄 帰りの新幹線',bg:'#E3F2FD',col:'#1565C0'},{label:'また旅しようね💕',bg:'#FFF8E1',col:'#E65100'}] },
     map:'souvenir_home', revealOnLeave:'cel-end' },
 ];
 
+// ── 天気選択に応じてsteps配列を組み立てる ──
+const WEATHER_SAVE = 'kyoto25_weather';
+function getWeather(){
+  try{ return localStorage.getItem(WEATHER_SAVE) || null; }catch(e){ return null; }
+}
+function setWeather(w){
+  try{ localStorage.setItem(WEATHER_SAVE, w); }catch(e){}
+}
+function buildSteps(){
+  const w = getWeather();
+  const day1 = w === 'rainy' ? day1Rainy : day1Sunny;
+  return [
+    { type:'cover' },
+    { type:'packing' },
+    { type:'weather' },
+    ...day1,
+    ...day2,
+  ];
+}
+let steps = buildSteps();
+
 // ══════════════════ STATE ══════════════════
-const SAVE = 'kyoto25_step_v2';
+const SAVE = 'kyoto25_step_v4';
 const PACK_SAVE = 'kyoto25_packing_v2';
 let cur = 0;
-const total = steps.length;
+let total = steps.length;
 try{const s=parseInt(localStorage.getItem(SAVE));if(!isNaN(s)&&s>=0&&s<total)cur=s;}catch(e){}
 
 function getPackChecked(){
@@ -858,21 +1281,42 @@ function renderPacking(){
 function render(){
   const s = steps[cur];
 
+  // cover: ヘッダー・進捗・ドットを隠して全画面表示
+  const hdrEl = document.querySelector('.hdr');
+  const progEl = document.querySelector('.prog-wrap');
+  const dotsEl = document.getElementById('dots');
+  if(s.type==='cover'){
+    if(hdrEl) hdrEl.style.display='none';
+    if(progEl) progEl.style.display='none';
+    if(dotsEl) dotsEl.style.display='none';
+  } else {
+    if(hdrEl) hdrEl.style.display='';
+    if(progEl) progEl.style.display='';
+    if(dotsEl) dotsEl.style.display='';
+  }
+
   // header
   if(s.type==='packing'){
     document.getElementById('hdr-title').textContent = '旅のしおり🎁';
     document.getElementById('hdr-badge').textContent = 'SURPRISE BIRTHDAY TRIP';
+  } else if(s.type==='weather'){
+    document.getElementById('hdr-title').textContent = '当日のお天気は？';
+    document.getElementById('hdr-badge').textContent = 'SURPRISE BIRTHDAY TRIP';
   } else if(s.type==='divider'){
     document.getElementById('hdr-title').textContent = 'DAY 2 へ';
     document.getElementById('hdr-badge').textContent = 'SURPRISE BIRTHDAY TRIP';
-  } else {
+  } else if(s.type!=='cover'){
     document.getElementById('hdr-title').textContent = s.headerTitle;
     document.getElementById('hdr-badge').textContent = s.day===1 ? 'DAY 1' : 'DAY 2';
   }
 
   // main content
-  if(s.type==='packing'){
+  if(s.type==='cover'){
+    renderCover();
+  } else if(s.type==='packing'){
     renderPacking();
+  } else if(s.type==='weather'){
+    renderWeather();
   } else if(s.type==='divider'){
     document.getElementById('main').innerHTML = `
       <div class="ev-card" style="text-align:center;padding:40px 20px;">
@@ -883,13 +1327,15 @@ function render(){
   } else {
     document.getElementById('map-box');
     const e = s.ev;
+    const mapClickAttr = s.mapLink ? `onclick="window.open('${s.mapLink}','_blank')" style="cursor:pointer;"` : '';
+    const mapHint = s.mapLink ? `<div class="map-hint">📍 ${s.mapLinkLabel || 'タップして食べログを見る'}</div>` : '';
     document.getElementById('main').innerHTML = `
-      <div class="map-card">${buildMap(s.map)}</div>
+      <div class="map-card" ${mapClickAttr}>${buildMap(s.map)}${mapHint}</div>
       <div class="ev-card">
         <div class="ev-accent" style="background:linear-gradient(90deg,${e.accentColor},${e.accentColor}66)"></div>
         <div class="ev-inner">
           <div class="ev-head">
-            <div class="ev-icon">${e.icon}</div>
+            <div class="ev-icon" style="background:${e.accentColor}22;">${buildIcon(e.icon, e.accentColor)}</div>
             <div class="ev-meta">
               <div class="ev-title">${e.title}</div>
               <div class="ev-sub">${e.sub}</div>
@@ -901,23 +1347,182 @@ function render(){
   }
 
   // progress
-  document.getElementById('step-lbl').textContent = `${cur+1} / ${total}`;
-  document.getElementById('prog-fill').style.width = `${((cur+1)/total)*100}%`;
+  if(s.type!=='cover'){
+    document.getElementById('step-lbl').textContent = `${cur+1} / ${total}`;
+    document.getElementById('prog-fill').style.width = `${((cur+1)/total)*100}%`;
+  }
 
   // dots
-  document.getElementById('dots').innerHTML = steps.map((st,i)=>{
-    if(st.type==='divider') return `<div class="dot daymark"></div>`;
-    return `<div class="dot ${i===cur?'active':i<cur?'done':''}" onclick="jump(${i})"></div>`;
-  }).join('');
+  if(s.type!=='cover'){
+    document.getElementById('dots').innerHTML = steps.map((st,i)=>{
+      if(st.type==='divider'||st.type==='cover') return '';
+      return `<div class="dot ${i===cur?'active':i<cur?'done':''}" onclick="jump(${i})"></div>`;
+    }).join('');
+  }
 
   // buttons
-  document.getElementById('btn-back').disabled = cur===0;
-  const nb=document.getElementById('btn-next');
-  if(cur===total-1){nb.textContent='🍶 旅を終える';nb.className='btn-next gold';}
-  else{nb.innerHTML='次へ ✨';nb.className='btn-next';}
+  const navEl = document.querySelector('.nav');
+  if(s.type==='cover'){
+    if(navEl) navEl.style.display = 'none';
+  } else {
+    if(navEl) navEl.style.display = 'flex';
+    document.getElementById('btn-back').disabled = cur===0;
+    const nb=document.getElementById('btn-next');
+    if(s.type==='weather'){
+      nb.style.display = 'none';
+    } else {
+      nb.style.display = 'flex';
+      if(cur===total-1){nb.textContent='🍶 旅を終える';nb.className='btn-next gold';}
+      else{nb.innerHTML='次へ ✨';nb.className='btn-next';}
+    }
+  }
+}
+
+function renderCover(){
+  // 紙吹雪と光の粒をランダムに散らす
+  const colors = ['#F2A0B5','#F6C667','#9FCBA8','#A8C8E8','#E1BEE7'];
+  let confetti = '';
+  for(let i=0;i<22;i++){
+    const left = Math.random()*100;
+    const delay = Math.random()*2.2;
+    const dur = 3.2 + Math.random()*2.4;
+    const size = 5 + Math.random()*5;
+    const color = colors[i % colors.length];
+    const isCircle = i % 3 === 0;
+    confetti += `<div class="cover-confetti" style="left:${left}%; width:${size}px; height:${size}px; background:${color}; ${isCircle?'border-radius:50%;':'border-radius:2px;'} animation-duration:${dur}s; animation-delay:${delay}s;"></div>`;
+  }
+  let glows = '';
+  for(let i=0;i<10;i++){
+    const top = 5 + Math.random()*70;
+    const left = 5 + Math.random()*90;
+    const size = 4 + Math.random()*6;
+    const delay = Math.random()*2.4;
+    glows += `<div class="cover-glow" style="top:${top}%; left:${left}%; width:${size}px; height:${size}px; background:#FFE9A8; animation-delay:${delay}s;"></div>`;
+  }
+  document.getElementById('main').innerHTML = `
+    <div class="cover-wrap">
+      <div class="cover-sky-deco">${confetti}${glows}</div>
+      <div class="cover-card">
+        <div class="cover-eyebrow">SURPRISE BIRTHDAY TRIP</div>
+        <div class="cover-title">京都バースデー旅<em>たのしいたのしい2日間、はじまるよ〜！</em></div>
+        <div class="cover-illust">${buildCoverIllust()}</div>
+        <div class="cover-date">2025年 6月 20日（金）〜21日（土）</div>
+        <button class="cover-btn" onclick="go(1)">しおりをひらく 🎁</button>
+        <div class="cover-sub">タップして旅をはじめよう</div>
+      </div>
+    </div>`;
+}
+
+function buildCoverIllust(){
+  return `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
+    <!-- soft hill -->
+    <ellipse cx="120" cy="150" rx="120" ry="26" fill="#F0DCE6" opacity=".6"/>
+    <!-- five-story pagoda, small, Kyoto flavor -->
+    <g transform="translate(40,70)" opacity=".85">
+      <rect x="-2" y="44" width="4" height="26" fill="#C99FB0"/>
+      <rect x="-15" y="58" width="30" height="10" rx="2" fill="#E2B9CB"/>
+      <polygon points="-19,58 0,49 19,58" fill="#C99FB0"/>
+      <rect x="-12" y="45" width="24" height="9" rx="2" fill="#E2B9CB"/>
+      <polygon points="-16,45 0,37 16,45" fill="#C99FB0"/>
+      <rect x="-9" y="33" width="18" height="8" rx="2" fill="#E2B9CB"/>
+      <polygon points="-12,33 0,26 12,33" fill="#C99FB0"/>
+      <rect x="-6" y="22" width="12" height="7" rx="2" fill="#E2B9CB"/>
+      <polygon points="-8,22 0,16 8,22" fill="#C99FB0"/>
+      <rect x="-4" y="13" width="8" height="6" rx="2" fill="#E2B9CB"/>
+      <polygon points="-5,13 0,8 5,13" fill="#C99FB0"/>
+      <line x1="0" y1="8" x2="0" y2="0" stroke="#C99FB0" stroke-width="1.6"/>
+    </g>
+    <!-- cute shinkansen, rounded, cheerful -->
+    <g transform="translate(95,108)">
+      <ellipse cx="60" cy="40" rx="78" ry="7" fill="#E8C9D6" opacity=".4"/>
+      <path d="M8,32 L120,32 Q130,32 130,20 L130,10 Q130,0 116,0 L24,0 Q0,0 -2,22 Q-3,30 8,32 Z" fill="#F2A0B5"/>
+      <rect x="18" y="8" width="17" height="11" rx="3" fill="#FFF6F0" opacity=".95"/>
+      <rect x="42" y="8" width="17" height="11" rx="3" fill="#FFF6F0" opacity=".95"/>
+      <rect x="66" y="8" width="17" height="11" rx="3" fill="#FFF6F0" opacity=".95"/>
+      <rect x="90" y="8" width="17" height="11" rx="3" fill="#FFF6F0" opacity=".95"/>
+      <circle cx="20" cy="32" r="6.5" fill="#FFFFFF"/><circle cx="20" cy="32" r="3.2" fill="#A85B8F"/>
+      <circle cx="108" cy="32" r="6.5" fill="#FFFFFF"/><circle cx="108" cy="32" r="3.2" fill="#A85B8F"/>
+      <path d="M-2,22 Q0,12 12,6" fill="none" stroke="#E07A95" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <!-- speed lines -->
+    <line x1="0" y1="96" x2="40" y2="96" stroke="#E8B9CB" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <line x1="0" y1="104" x2="28" y2="104" stroke="#E8B9CB" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
+    <!-- floating sakura petals -->
+    <g transform="translate(195,40) rotate(20)" opacity=".85">
+      <ellipse rx="5" ry="3" fill="#F7C2D6"/><ellipse rx="5" ry="3" fill="#F7C2D6" transform="rotate(72)"/>
+      <ellipse rx="5" ry="3" fill="#F7C2D6" transform="rotate(144)"/><ellipse rx="5" ry="3" fill="#F7C2D6" transform="rotate(216)"/>
+      <ellipse rx="5" ry="3" fill="#F7C2D6" transform="rotate(288)"/>
+    </g>
+    <g transform="translate(165,18) rotate(-15) scale(0.7)" opacity=".7">
+      <ellipse rx="5" ry="3" fill="#F7C2D6"/><ellipse rx="5" ry="3" fill="#F7C2D6" transform="rotate(72)"/>
+      <ellipse rx="5" ry="3" fill="#F7C2D6" transform="rotate(144)"/><ellipse rx="5" ry="3" fill="#F7C2D6" transform="rotate(216)"/>
+      <ellipse rx="5" ry="3" fill="#F7C2D6" transform="rotate(288)"/>
+    </g>
+    <!-- gift box -->
+    <g transform="translate(15,128)">
+      <rect x="0" y="10" width="26" height="20" rx="3" fill="#A8C8E8"/>
+      <rect x="0" y="4" width="26" height="8" rx="2" fill="#7FA8D8"/>
+      <rect x="11" y="4" width="4" height="26" fill="#FFFFFF" opacity=".85"/>
+      <path d="M6,4 C4,-2 11,-4 13,2 C15,-4 22,-2 20,4" fill="none" stroke="#7FA8D8" stroke-width="1.8"/>
+    </g>
+    <!-- sparkles -->
+    <circle cx="210" cy="100" r="2.6" fill="#F6C667" opacity=".8"/>
+    <circle cx="55" cy="50" r="2.2" fill="#9FCBA8" opacity=".7"/>
+  </svg>`;
+}
+
+function renderWeather(){
+  const current = getWeather();
+  document.getElementById('main').innerHTML = `
+    <div class="pack-card" style="text-align:center;">
+      <div class="pack-header">
+        <div class="pack-header-emoji">🌦️</div>
+        <div class="pack-header-title">当日のお天気で選んでね</div>
+        <div class="pack-header-sub">天気にあわせて旅程が変わるよ</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px;">
+        <div class="weather-item ${current==='sunny'?'selected':''}" onclick="chooseWeather('sunny')">
+          <div class="pack-icon" style="font-size:28px;">☀️</div>
+          <div class="pack-label" style="flex:none;font-size:16px;">晴れプラン</div>
+        </div>
+        <div class="weather-item ${current==='rainy'?'selected':''}" onclick="chooseWeather('rainy')">
+          <div class="pack-icon" style="font-size:28px;">☔</div>
+          <div class="pack-label" style="flex:none;font-size:16px;">雨プラン</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function chooseWeather(w){
+  setWeather(w);
+  steps = buildSteps();
+  total = steps.length;
+  cur = 3; // weather選択の次（Day1最初のステップ）へ自動で進む（0:cover,1:packing,2:weather）
+  save();
+  render();
 }
 
 function save(){try{localStorage.setItem(SAVE,cur);}catch(e){}}
+
+function revealHotel(){
+  const s = steps[cur];
+  if(!s || !s.clickReveal) return;
+  const r = s.clickReveal;
+  const titleEl = document.querySelector('.ev-title');
+  const subEl = document.querySelector('.ev-sub');
+  const bodyEl = document.querySelector('.ev-body');
+  if(titleEl) titleEl.textContent = r.title;
+  if(subEl) subEl.textContent = r.sub;
+  if(bodyEl){
+    let html = r.body.replace(/\n/g,'<br>');
+    if(r.link){
+      html += `<div style="margin-top:10px;"><span style="color:#C2185B;font-weight:700;font-size:12px;cursor:pointer;" onclick="window.open('${r.link}','_blank')">📍 ${r.linkLabel || '公式HPを見る'}</span></div>`;
+    }
+    bodyEl.innerHTML = html;
+  }
+  // 一度revealしたら？マークは再表示不要にする（クリック済みフラグ）
+  s._revealed = true;
+}
 
 function go(d){
   const curStep = steps[cur];
@@ -927,16 +1532,35 @@ function go(d){
   }
   const next = Math.max(0, Math.min(total-1, cur+d));
   if(d===1 && curStep.revealOnLeave){
+    // 先にオーバーレイを表示し、裏側の画面を切り替えてから閉じても次の画面が見える
+    if(curStep.revealOnLeave === 'cel-day1'){
+      const w = getWeather();
+      const bodyEl = document.getElementById('cel-day1-body');
+      if(bodyEl){
+        bodyEl.innerHTML = w === 'rainy'
+          ? '1日目おつかれ〜🌸<br>雨の宇治散策から最高級スパ、<br>鮨いい村の夜まで楽しんできたね💕'
+          : '1日目おつかれ〜🌸<br>貴船の川床から最高級スパ、<br>鮨いい村の夜まで楽しんできたね💕';
+      }
+    }
+    document.getElementById(curStep.revealOnLeave).classList.add('show');
     cur = next; save(); render();
-    setTimeout(()=>document.getElementById(curStep.revealOnLeave).classList.add('show'), 300);
     return;
   }
   cur = next; save(); render();
 }
 function jump(i){ cur=i; save(); render(); }
+function clearWeather(){
+  try{ localStorage.removeItem(WEATHER_SAVE); }catch(e){}
+}
+
 function closeOverlay(id){
   document.getElementById(id).classList.remove('show');
-  if(id==='cel-end'){ cur=0; save(); render(); }
+  if(id==='cel-end'){
+    clearWeather();
+    steps = buildSteps();
+    total = steps.length;
+    cur=0; save(); render();
+  }
 }
 
 render();
