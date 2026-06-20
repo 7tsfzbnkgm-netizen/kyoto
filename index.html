@@ -127,6 +127,7 @@ body{
 .sur-bg{background:linear-gradient(160deg,#B71C1C 0%,#E91E63 60%,#F06292 100%);}
 .cel-bg{background:linear-gradient(160deg,#4A148C 0%,#C2185B 60%,#F06292 100%);}
 .sake-bg{background:linear-gradient(160deg,#1B5E20 0%,#2E7D32 50%,#66BB6A 100%);}
+.kibune-bg{background:linear-gradient(160deg,#00695C 0%,#00897B 50%,#4DB6AC 100%);}
 
 .ov-emoji{font-size:76px;animation:popIn .6s cubic-bezier(.34,1.56,.64,1);}
 @keyframes popIn{from{transform:scale(0);}to{transform:scale(1);}}
@@ -144,6 +145,7 @@ body{
 .sur-btn{color:#C2185B;}
 .cel-btn{color:#4A148C;}
 .sake-btn{color:#1B5E20;}
+.kibune-btn{color:#00695C;}
 
 /* ── PACKING LIST ── */
 .pack-card{
@@ -234,6 +236,34 @@ body{
   0%,100%{ opacity:.25; transform:scale(.8); }
   50%{ opacity:.9; transform:scale(1.15); }
 }
+
+/* ── REVEAL CONFETTI (reusable for overlays & inline reveal) ── */
+.reveal-confetti-layer{
+  position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:1;
+}
+.reveal-confetti-piece{
+  position:absolute; top:-20px; border-radius:2px;
+  animation:revealFall linear forwards;
+}
+@keyframes revealFall{
+  0%{ transform:translateY(0) rotate(0deg); opacity:0; }
+  6%{ opacity:1; }
+  100%{ transform:translateY(560px) rotate(560deg); opacity:.9; }
+}
+.reveal-bounce-emoji{
+  display:inline-block;
+  animation:revealBounceIn .7s cubic-bezier(.22,1.4,.36,1) both;
+}
+@keyframes revealBounceIn{
+  0%{ transform:scale(0) rotate(-15deg); opacity:0; }
+  55%{ transform:scale(1.25) rotate(8deg); opacity:1; }
+  75%{ transform:scale(0.92) rotate(-4deg); }
+  100%{ transform:scale(1) rotate(0deg); }
+}
+.reveal-tap-hint{
+  position:relative; z-index:2;
+  font-size:10px; opacity:.55; margin-top:2px; font-weight:600;
+}
 .cover-card{
   position:relative; z-index:2; text-align:center;
   display:flex; flex-direction:column; align-items:center; gap:14px;
@@ -309,37 +339,53 @@ body{
 </div>
 
 <!-- SURPRISE: KYOTO REVEAL -->
-<div class="overlay sur-bg" id="sur-kyoto">
+<div class="overlay sur-bg" id="sur-kyoto" onclick="tapForMoreConfetti(this)">
   <div class="ov-emoji">🏯</div>
   <div class="ov-title">実は…京都でした〜！🎊</div>
   <div class="ov-body">
     お誕生日おめでとう🎂<br>今日は京都でサプライズ旅行だよ！<br>最高の1日にしようね💕
   </div>
-  <button class="ov-btn sur-btn" onclick="closeOverlay('sur-kyoto')">わぁ！続きを見る 🌸</button>
+  <button class="ov-btn sur-btn" onclick="event.stopPropagation();closeOverlay('sur-kyoto')">わぁ！続きを見る 🌸</button>
+  <div class="reveal-tap-hint">タップでもう一回キラキラ✨</div>
 </div>
 
 <!-- SURPRISE: SAKE REVEAL -->
-<div class="overlay sake-bg" id="sur-sake">
+<div class="overlay sake-bg" id="sur-sake" onclick="tapForMoreConfetti(this)">
   <div class="ov-emoji">🍶</div>
   <div class="ov-title">実は…日本酒ブレンド体験でした！🎊</div>
   <div class="ov-body">
     午後はまさかの日本酒づくり体験🍶<br>12種類の銘酒から自分だけの一本をブレンドできるよ✨<br>楽しんでね！
   </div>
-  <button class="ov-btn sake-btn" onclick="closeOverlay('sur-sake')">わぁ！続きを見る 🌸</button>
+  <button class="ov-btn sake-btn" onclick="event.stopPropagation();closeOverlay('sur-sake')">わぁ！続きを見る 🌸</button>
+  <div class="reveal-tap-hint">タップでもう一回キラキラ✨</div>
 </div>
 
+<!-- SURPRISE: KIBUNE KAWADOKO REVEAL (main event #2) -->
+<div class="overlay kibune-bg" id="sur-kibune" onclick="tapForMoreConfetti(this)">
+  <div class="ov-emoji">🌊</div>
+  <div class="ov-title">メインイベントその2！🎊</div>
+  <div class="ov-body">
+    連れてこられたのは…貴船の川床！🌿<br>貴船 仲よしで、川に足をつけながらの特別ランチ✨<br>京都市内より10℃近く涼しい、天然のクーラーだよ💜
+  </div>
+  <button class="ov-btn kibune-btn" onclick="event.stopPropagation();closeOverlay('sur-kibune')">わぁ！続きを見る 🌸</button>
+  <div class="reveal-tap-hint">タップでもう一回キラキラ✨</div>
+</div>
+
+
+
 <!-- CELEBRATE: DAY1 END -->
-<div class="overlay cel-bg" id="cel-day1">
+<div class="overlay cel-bg" id="cel-day1" onclick="tapForMoreConfetti(this)">
   <div class="ov-emoji">🎂</div>
   <div class="ov-title">DAY 1 完了！✨</div>
   <div class="ov-body" id="cel-day1-body">
     1日目おつかれ〜🌸<br>貴船の川床から最高級スパ、<br>鴨川の夜ディナーまで楽しんできたね💕
   </div>
-  <button class="ov-btn cel-btn" onclick="closeOverlay('cel-day1')">🌸 DAY2へ進む</button>
+  <button class="ov-btn cel-btn" onclick="event.stopPropagation();closeOverlay('cel-day1')">🌸 DAY2へ進む</button>
+  <div class="reveal-tap-hint">タップでもう一回キラキラ✨</div>
 </div>
 
 <!-- CELEBRATE: TRIP END -->
-<div class="overlay cel-bg" id="cel-end">
+<div class="overlay cel-bg" id="cel-end" onclick="tapForMoreConfetti(this)">
   <div class="ov-emoji">🍶</div>
   <div class="ov-title">旅、完了！✨</div>
   <div class="ov-body">
@@ -347,7 +393,8 @@ body{
     また一緒に、いろんな場所に行こうね😊<br>
     <strong>お誕生日おめでとう🎉</strong>
   </div>
-  <button class="ov-btn cel-btn" onclick="closeOverlay('cel-end')">🌸 最初から見る</button>
+  <button class="ov-btn cel-btn" onclick="event.stopPropagation();closeOverlay('cel-end')">🌸 最初から見る</button>
+  <div class="reveal-tap-hint">タップでもう一回キラキラ✨</div>
 </div>
 
 <script>
@@ -675,48 +722,52 @@ kamogawa:`<svg viewBox="0 0 390 200" xmlns="http://www.w3.org/2000/svg">
   <circle cx="320" cy="60" r="2.5" fill="#FCEFC7" opacity=".6"/>
 </svg>`,
 
-breakfast_gym:`<svg viewBox="0 0 390 200" xmlns="http://www.w3.org/2000/svg">
-  <defs><linearGradient id="skym" x1="0" y1="0" x2="0" y2="1">
+breakfast:`<svg viewBox="0 0 390 200" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="skybr" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0%" stop-color="#FFF6E9"/><stop offset="100%" stop-color="#FFFDF5"/>
   </linearGradient></defs>
-  <rect width="390" height="200" fill="url(#skym)" rx="20"/>
+  <rect width="390" height="200" fill="url(#skybr)" rx="20"/>
   <!-- soft sun -->
-  <circle cx="335" cy="42" r="22" fill="#FFD9A0" opacity=".7"/>
-  <circle cx="335" cy="42" r="14" fill="#FFC773" opacity=".8"/>
-  <!-- breakfast tray, flat style -->
-  <g transform="translate(50,95)">
-    <ellipse cx="55" cy="80" rx="78" ry="10" fill="#EFE2D0" opacity=".5"/>
-    <rect x="0" y="50" width="110" height="30" rx="14" fill="#F3E5D8"/>
-    <!-- coffee cup -->
-    <rect x="12" y="20" width="26" height="28" rx="6" fill="#FFFFFF" stroke="#E0C9A6" stroke-width="2"/>
-    <ellipse cx="25" cy="20" rx="13" ry="4" fill="#6D4C41"/>
-    <path d="M38,28 q10,0 10,9 q0,9 -10,9" fill="none" stroke="#E0C9A6" stroke-width="2.5"/>
-    <!-- croissant -->
-    <path d="M55,40 Q70,15 95,28 Q88,35 80,33 Q86,42 78,46 Q72,36 65,40 Q60,46 52,44 Q50,42 55,40Z" fill="#F2B872"/>
-    <!-- little leaf -->
-    <ellipse cx="100" cy="22" rx="8" ry="4" fill="#A8C99A" transform="rotate(-20 100 22)"/>
+  <circle cx="335" cy="40" r="24" fill="#FFD9A0" opacity=".7"/>
+  <circle cx="335" cy="40" r="15" fill="#FFC773" opacity=".85"/>
+  <!-- table -->
+  <ellipse cx="195" cy="158" rx="160" ry="20" fill="#EFE2D0" opacity=".5"/>
+  <rect x="35" y="118" width="320" height="36" rx="16" fill="#F3E5D8"/>
+  <!-- big plate, center -->
+  <ellipse cx="160" cy="108" rx="58" ry="20" fill="#FFFFFF" stroke="#E8D5BC" stroke-width="2"/>
+  <!-- croissant on plate -->
+  <path d="M120,100 Q140,72 175,86 Q165,96 152,93 Q160,106 148,112 Q138,98 128,104 Q120,110 110,106 Q108,102 120,100Z" fill="#F2B872"/>
+  <ellipse cx="142" cy="98" rx="4" ry="2" fill="#FFFFFF" opacity=".5"/>
+  <!-- soft-boiled egg -->
+  <g transform="translate(185,92)">
+    <ellipse cx="0" cy="10" rx="13" ry="15" fill="#FFFFFF" stroke="#E8D5BC" stroke-width="1.5"/>
+    <ellipse cx="0" cy="6" rx="9" ry="8" fill="#FFE082"/>
   </g>
-  <!-- divider -->
-  <line x1="195" y1="50" x2="195" y2="150" stroke="#F0DFC4" stroke-width="2" stroke-dasharray="6,6"/>
-  <!-- gym, flat minimal -->
-  <g transform="translate(230,90)">
-    <ellipse cx="60" cy="85" rx="78" ry="10" fill="#E6ECE6" opacity=".5"/>
-    <rect x="10" y="35" width="100" height="50" rx="16" fill="#EAF0E9"/>
-    <!-- dumbbell flat icon -->
-    <rect x="35" y="55" width="50" height="8" rx="4" fill="#7FA88B"/>
-    <rect x="28" y="48" width="12" height="22" rx="4" fill="#5C8268"/>
-    <rect x="80" y="48" width="12" height="22" rx="4" fill="#5C8268"/>
-    <!-- running shoe simple -->
-    <path d="M30,95 Q35,88 48,89 Q60,90 64,96 Q66,100 58,101 L28,101 Q24,99 30,95Z" fill="#D98A8A"/>
+  <!-- coffee cup, right -->
+  <g transform="translate(255,78)">
+    <rect x="0" y="0" width="34" height="34" rx="8" fill="#FFFFFF" stroke="#E0C9A6" stroke-width="2"/>
+    <ellipse cx="17" cy="0" rx="17" ry="5" fill="#6D4C41"/>
+    <path d="M34,10 q12,0 12,11 q0,11 -12,11" fill="none" stroke="#E0C9A6" stroke-width="2.5"/>
+    <!-- steam -->
+    <path d="M10,-8 Q8,-16 12,-22" fill="none" stroke="#E8D5BC" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+    <path d="M22,-8 Q24,-16 20,-22" fill="none" stroke="#E8D5BC" stroke-width="2" stroke-linecap="round" opacity=".6"/>
   </g>
-  <!-- clock pill -->
-  <g transform="translate(168,18)">
-    <rect x="0" y="0" width="56" height="24" rx="12" fill="#FFFFFF" opacity=".85"/>
-    <circle cx="13" cy="12" r="7" fill="none" stroke="#E0A85E" stroke-width="2"/>
-    <line x1="13" y1="12" x2="13" y2="8" stroke="#E0A85E" stroke-width="1.6" stroke-linecap="round"/>
-    <line x1="13" y1="12" x2="16" y2="14" stroke="#E0A85E" stroke-width="1.6" stroke-linecap="round"/>
-    <text x="38" y="16" text-anchor="middle" font-size="10" fill="#A07840" font-family="sans-serif" font-weight="bold">12:00</text>
+  <!-- fresh fruit, left -->
+  <g transform="translate(72,90)">
+    <circle cx="0" cy="14" r="13" fill="#F2A0A0"/>
+    <circle cx="20" cy="20" r="10" fill="#F6C667"/>
+    <circle cx="-6" cy="28" r="9" fill="#9FCBA8"/>
+    <ellipse cx="-2" cy="2" rx="4" ry="2" fill="#7FA88B" transform="rotate(-20 -2 2)"/>
   </g>
+  <!-- juice glass -->
+  <g transform="translate(305,96)">
+    <path d="M2,0 L22,0 L19,30 Q12,34 5,30 Z" fill="none" stroke="#E8D5BC" stroke-width="2"/>
+    <path d="M4,6 L20,6 L18,28 Q12,31 6,28 Z" fill="#F6C667"/>
+  </g>
+  <!-- soft sparkles -->
+  <circle cx="100" cy="50" r="2.5" fill="#F2A0A0" opacity=".7"/>
+  <circle cx="280" cy="46" r="2" fill="#9FCBA8" opacity=".7"/>
+  <circle cx="200" cy="40" r="2.2" fill="#FFD9A0" opacity=".8"/>
 </svg>`,
 
 mystery_afternoon:`<svg viewBox="0 0 390 200" xmlns="http://www.w3.org/2000/svg">
@@ -1095,8 +1146,8 @@ const day1Common = [
     map:'mystery_afternoon' },
 
   { type:'event', day:1, headerTitle:'京都バースデー旅 DAY 1',
-    ev:{ icon:'🍣', accentColor:'#FF7043', title:'鮨いい村でした！🎊', sub:'出町柳の隠れ家寿司店',
-      body:'連れてこられたのは、出町柳の路地に\nひっそり佇む小さなお寿司屋さん🍣\n東京の名店で長年腕を磨いた大将が、\n天然魚と宮城県産の有機米で握る一貫を。\nカウンター12席だけの落ち着いた空間で、\n誕生日ディナーを楽しんできて🎂',
+    ev:{ icon:'🍣', accentColor:'#FF7043', title:'鮨いい村でディナー', sub:'出町柳の隠れ家寿司店',
+      body:'出町柳の路地に\nひっそり佇む小さなお寿司屋さん🍣\n東京の名店で長年腕を磨いた大将が、\n天然魚と宮城県産の有機米で握る一貫を。\nカウンター12席だけの落ち着いた空間で、\n誕生日ディナーを楽しんできて🎂',
       tags:[] },
     map:'kamogawa', mapLink:'https://sushi-iimura.owst.jp/', mapLinkLabel:'鮨いい村の公式HPを見る', revealOnLeave:'cel-day1' },
 ];
@@ -1140,31 +1191,8 @@ const day1Sunny = [
 ];
 
 // ── DAY1 雨プラン（前半：京都着〜宇治観光）──
-const day1Rainy = [
-  { type:'event', day:1, headerTitle:'旅のしおり🎁',
-    ev:{ icon:'🚄', accentColor:'#42A5F5', title:'いざ、出発！', sub:'目的地はまだヒミツ🤫',
-      body:'新幹線に乗って、どこかへ出発！\nどこに連れて行かれるんだろう…🤭\n長い1日になるから、ゆっくり寝ておいてね😴💤',
-      tags:[{label:'🚄 のぞみ',bg:'#E3F2FD',col:'#1565C0'},{label:'目的地ヒミツ🤫',bg:'#FCE4EC',col:'#C2185B'}] },
-    map:'shinkansen', revealOnLeave:'sur-kyoto' },
-
-  { type:'event', day:1, headerTitle:'京都バースデー旅 DAY 1',
-    ev:{ icon:'☔', accentColor:'#7FA8C2', title:'京都駅に到着☔', sub:'11:00ごろ、雨の京都へ',
-      body:'雨の京都に到着〜☔\n雨に濡れた景色もまた風情があるよね。\nお腹空いたし、まずはランチに向かおう〜',
-      tags:[] },
-    map:'rainy_kyoto' },
-
-  { type:'event', day:1, headerTitle:'京都バースデー旅 DAY 1',
-    ev:{ icon:'🍜', accentColor:'#C9A876', title:'権太呂本店でランチ', sub:'錦市場近くの老舗そば処',
-      body:'数寄屋造りの落ち着いた空間で、\n京都の地下水で取った出汁が自慢のお店。\n名物の権太呂鍋やお蕎麦で\nあったまろう〜🍵',
-      tags:[] },
-    map:'soba', mapLink:'https://tabelog.com/kyoto/A2601/A260202/26001546/' },
-
-  { type:'event', day:1, headerTitle:'京都バースデー旅 DAY 1',
-    ev:{ icon:'🏨', accentColor:'#AB47BC', title:'ホテルで荷物おろし', sub:'いったんチェックイン、タップして見てみて',
-      body:'お昼を食べたら、ホテルへ向かって\nいったん荷物を置いてこよう🧳\nどんなホテルか気になるよね…\nイラストの？マークをタップしてみて👆',
-      tags:[] },
-    map:'mystery_castle', clickReveal:hotelRevealData },
-
+// ── 宇治観光パーツ（紫陽花・平等院）──
+const ujiSteps = [
   { type:'event', day:1, headerTitle:'京都バースデー旅 DAY 1',
     ev:{ icon:'💜', accentColor:'#9FBEDB', title:'三室戸寺で紫陽花', sub:'あじさい寺で雨の似合う景色',
       body:'2万株のあじさいが咲き誇る「あじさい寺」へ🌧\n雨に濡れた紫陽花は、晴れの日より\nしっとり美しいと言われてるよ。\nハート型のあじさいも探してみて💜',
@@ -1176,38 +1204,94 @@ const day1Rainy = [
       body:'10円玉でおなじみ、世界遺産「平等院」へ🏯\n雨の日は人も少なくてゆったり拝観できるよ。\n宇治は抹茶の聖地でもあるから、\n近くの甘味処で抹茶スイーツもいいかもね🍵\n（人気店は混みやすいから並びすぎない所を探そう）',
       tags:[] },
     map:'byodoin_matcha', mapLink:'https://www.byodoin.or.jp/', mapLinkLabel:'平等院の公式HPを見る' },
-
-  ...day1Common,
 ];
+
+// ── 日本酒ブレンド体験パーツ ──
+const sakeRevealStep = {
+  type:'event', day:1, headerTitle:'京都バースデー旅 DAY 1',
+  ev:{ icon:'🧪', accentColor:'#2E7D32', title:'My Sake World 御池別邸', sub:'自分だけの日本酒をブレンド',
+    body:'「酒」の暖簾をくぐって、古民家の奥へ🍶\nカウンターにはメスシリンダーやスポイトが並ぶ、\n実験室みたいな空間が広がってるよ。\n12種類の銘酒から3つを選んでブレンドし、\n世界に一つだけの「My Sake」を作ろう✨\n完成したお酒は、後日家に届くよ🎁',
+    tags:[] },
+  map:'sake', mapLink:'https://select-type.com/p/mysakeworld-oike', mapLinkLabel:'My Sake Worldの公式HPを見る'
+};
+
+function buildDay1Rainy(){
+  const base = [
+    { type:'event', day:1, headerTitle:'旅のしおり🎁',
+      ev:{ icon:'🚄', accentColor:'#42A5F5', title:'いざ、出発！', sub:'目的地はまだヒミツ🤫',
+        body:'新幹線に乗って、どこかへ出発！\nどこに連れて行かれるんだろう…🤭\n長い1日になるから、ゆっくり寝ておいてね😴💤',
+        tags:[{label:'🚄 のぞみ',bg:'#E3F2FD',col:'#1565C0'},{label:'目的地ヒミツ🤫',bg:'#FCE4EC',col:'#C2185B'}] },
+      map:'shinkansen', revealOnLeave:'sur-kyoto' },
+
+    { type:'event', day:1, headerTitle:'京都バースデー旅 DAY 1',
+      ev:{ icon:'☔', accentColor:'#7FA8C2', title:'京都駅に到着☔', sub:'11:00ごろ、雨の京都へ',
+        body:'雨の京都に到着〜☔\n雨に濡れた景色もまた風情があるよね。\nお腹空いたし、まずはランチに向かおう〜',
+        tags:[] },
+      map:'rainy_kyoto' },
+
+    { type:'event', day:1, headerTitle:'京都バースデー旅 DAY 1',
+      ev:{ icon:'🍜', accentColor:'#C9A876', title:'権太呂本店でランチ', sub:'錦市場近くの老舗そば処',
+        body:'数寄屋造りの落ち着いた空間で、\n京都の地下水で取った出汁が自慢のお店。\n名物の権太呂鍋やお蕎麦で\nあったまろう〜🍵',
+        tags:[] },
+      map:'soba', mapLink:'https://tabelog.com/kyoto/A2601/A260202/26001546/' },
+
+    { type:'event', day:1, headerTitle:'京都バースデー旅 DAY 1',
+      ev:{ icon:'🏨', accentColor:'#AB47BC', title:'ホテルで荷物おろし', sub:'いったんチェックイン、タップして見てみて',
+        body:'お昼を食べたら、ホテルへ向かって\nいったん荷物を置いてこよう🧳\nどんなホテルか気になるよね…\nイラストの？マークをタップしてみて👆',
+        tags:[] },
+      map:'mystery_castle', clickReveal:hotelRevealData },
+  ];
+
+  // 大雨プラン固定：宇治観光はDAY2へ → 代わりに日本酒体験をここで
+  return [...base, sakeRevealStep, ...day1Common];
+}
 
 // ── DAY 2（共通）──
-const day2 = [
-  { type:'divider', day:2 },
+function buildDay2(weather){
+  const isRainy = weather === 'rainy';
 
-  { type:'event', day:2, headerTitle:'京都バースデー旅 DAY 2',
-    ev:{ icon:'🍳', accentColor:'#FFB300', title:'朝ごはん＆ジムで運動', sub:'〜12:00 ゆっくり朝の時間',
-      body:'朝ごはん食べたら、軽く体動かそう🏋️\n走るならランニングシューズ忘れずに👟\nのんびり過ごしてね〜',
-      tags:[{label:'🍳 朝食',bg:'#FFF3E0',col:'#E65100'},{label:'🏋️ ジムでひと汗',bg:'#ECEFF1',col:'#37474F'},{label:'〜12:00',bg:'#FCE4EC',col:'#C2185B'}] },
-    map:'breakfast_gym' },
+  const afternoonSteps = isRainy
+    ? [
+        { type:'event', day:2, headerTitle:'京都バースデー旅 DAY 2',
+          ev:{ icon:'🚕', accentColor:'#42A5F5', title:'午後はどこへ…？🤭', sub:'13:30、タクシーでお出かけ',
+            body:'お昼を過ぎたら、また新しい場所へ移動🚕\nスパに続いて、今日はもう一つ\n特別な体験が待ってるよ…✨\nさて、いったい何だろう…？',
+            tags:[{label:'13:30 出発',bg:'#E3F2FD',col:'#1565C0'},{label:'行き先ヒミツ🤫',bg:'#FCE4EC',col:'#C2185B'}] },
+          map:'mystery_afternoon', revealOnLeave:'sur-kibune' },
 
-  { type:'event', day:2, headerTitle:'京都バースデー旅 DAY 2',
-    ev:{ icon:'🚕', accentColor:'#42A5F5', title:'午後はどこへ…？🤭', sub:'13:30、タクシーでお出かけ',
-      body:'お昼を過ぎたら、また新しい場所へ移動🚕\n今日の午後はまだヒミツ。\nさて、いったい何が待っているんだろう…？',
-      tags:[{label:'13:30 出発',bg:'#E3F2FD',col:'#1565C0'},{label:'行き先ヒミツ🤫',bg:'#FCE4EC',col:'#C2185B'}] },
-    map:'mystery_afternoon', revealOnLeave:'sur-sake' },
+        { type:'event', day:2, headerTitle:'京都バースデー旅 DAY 2',
+          ev:{ icon:'🌊', accentColor:'#26A69A', title:'貴船 仲よしで川床ランチ', sub:'全席から川に足をつけられるよ',
+            body:'貴船川の真上に設けられた川床で、\n足を川につけながらゆったりランチ🌊\n京都市内より10℃近く涼しくて、\n天然のクーラーみたいな心地よさだよ。',
+            tags:[] },
+          map:'kibune', mapLink:'https://kibune-nakayoshi.co.jp/', mapLinkLabel:'貴船 仲よしの公式HPを見る' },
+      ]
+    : [
+        { type:'event', day:2, headerTitle:'京都バースデー旅 DAY 2',
+          ev:{ icon:'🚕', accentColor:'#42A5F5', title:'午後はどこへ…？🤭', sub:'13:30、タクシーでお出かけ',
+            body:'お昼を過ぎたら、また新しい場所へ移動🚕\n今日の午後はまだヒミツ。\nさて、いったい何が待っているんだろう…？',
+            tags:[{label:'13:30 出発',bg:'#E3F2FD',col:'#1565C0'},{label:'行き先ヒミツ🤫',bg:'#FCE4EC',col:'#C2185B'}] },
+          map:'mystery_afternoon', revealOnLeave:'sur-sake' },
 
-  { type:'event', day:2, headerTitle:'京都バースデー旅 DAY 2',
-    ev:{ icon:'🧪', accentColor:'#2E7D32', title:'My Sake World 御池別邸でした！🎊', sub:'自分だけの日本酒をブレンド',
-      body:'「酒」の暖簾をくぐって、古民家の奥へ🍶\nカウンターにはメスシリンダーやスポイトが並ぶ、\n実験室みたいな空間が広がってるよ。\n12種類の銘酒から3つを選んでブレンドし、\n世界に一つだけの「My Sake」を作ろう✨\n完成したお酒は、後日家に届くよ🎁',
-      tags:[] },
-    map:'sake', mapLink:'https://select-type.com/p/mysakeworld-oike', mapLinkLabel:'My Sake Worldの公式HPを見る' },
+        sakeRevealStep,
+      ];
 
-  { type:'event', day:2, headerTitle:'京都バースデー旅 DAY 2',
-    ev:{ icon:'🎁', accentColor:'#EC407A', title:'最後にお土産タイム🛍️', sub:'京都駅でお買い物 → 帰宅',
-      body:'ブレンドした日本酒持って、京都駅へ🚉\n最後はお土産探ししよ〜！\n\n帰りの新幹線は写真見返したりしながら\nゆっくり過ごそう📷\n次どこ行く？って話すのも楽しいよね💕',
-      tags:[{label:'🛍️ お土産探し',bg:'#FCE4EC',col:'#C2185B'},{label:'🚄 帰りの新幹線',bg:'#E3F2FD',col:'#1565C0'},{label:'また旅しようね💕',bg:'#FFF8E1',col:'#E65100'}] },
-    map:'souvenir_home', revealOnLeave:'cel-end' },
-];
+  return [
+    { type:'divider', day:2 },
+
+    { type:'event', day:2, headerTitle:'京都バースデー旅 DAY 2',
+      ev:{ icon:'🍳', accentColor:'#FFB300', title:'朝ごはん', sub:'〜12:00 ゆっくり朝の時間',
+        body:'ホテルでゆっくり朝ごはん🍳\n2日目はのんびりスタートしよう〜☺️\nお腹いっぱいになったら、また出発しよう〜',
+        tags:[{label:'🍳 朝食',bg:'#FFF3E0',col:'#E65100'},{label:'〜12:00',bg:'#FCE4EC',col:'#C2185B'}] },
+      map:'breakfast' },
+
+    ...afternoonSteps,
+
+    { type:'event', day:2, headerTitle:'京都バースデー旅 DAY 2',
+      ev:{ icon:'🎁', accentColor:'#EC407A', title:'最後にお土産タイム🛍️', sub:'京都駅でお買い物 → 帰宅',
+        body:'最後は京都駅でお土産探ししよ〜！\n\n帰りの新幹線は写真見返したりしながら\nゆっくり過ごそう📷\n次どこ行く？って話すのも楽しいよね💕',
+        tags:[{label:'🛍️ お土産探し',bg:'#FCE4EC',col:'#C2185B'},{label:'🚄 帰りの新幹線',bg:'#E3F2FD',col:'#1565C0'},{label:'また旅しようね💕',bg:'#FFF8E1',col:'#E65100'}] },
+      map:'souvenir_home', revealOnLeave:'cel-end' },
+  ];
+}
 
 // ── 天気選択に応じてsteps配列を組み立てる ──
 const WEATHER_SAVE = 'kyoto25_weather';
@@ -1219,7 +1303,8 @@ function setWeather(w){
 }
 function buildSteps(){
   const w = getWeather();
-  const day1 = w === 'rainy' ? day1Rainy : day1Sunny;
+  const day1 = w === 'rainy' ? buildDay1Rainy() : day1Sunny;
+  const day2 = buildDay2(w);
   return [
     { type:'cover' },
     { type:'packing' },
@@ -1378,6 +1463,54 @@ function render(){
   }
 }
 
+// ══════════════════ REVEAL CELEBRATION ENGINE ══════════════════
+const REVEAL_CONFETTI_COLORS = ['#FFFFFF','#FFE9A8','#F2A0B5','#9FCBA8','#A8C8E8'];
+function buildConfettiHTML(count){
+  let html = '';
+  for(let i=0;i<count;i++){
+    const left = Math.random()*100;
+    const delay = Math.random()*0.5;
+    const dur = 1.8 + Math.random()*1.6;
+    const size = 5 + Math.random()*5;
+    const color = REVEAL_CONFETTI_COLORS[i % REVEAL_CONFETTI_COLORS.length];
+    const isCircle = i % 3 === 0;
+    html += `<div class="reveal-confetti-piece" style="left:${left}%; width:${size}px; height:${size}px; background:${color}; ${isCircle?'border-radius:50%;':'border-radius:2px;'} animation-duration:${dur}s; animation-delay:${delay}s;"></div>`;
+  }
+  return html;
+}
+function fireConfettiInto(container){
+  if(!container) return;
+  let layer = container.querySelector('.reveal-confetti-layer');
+  if(!layer){
+    layer = document.createElement('div');
+    layer.className = 'reveal-confetti-layer';
+    container.insertBefore(layer, container.firstChild);
+  }
+  layer.innerHTML = buildConfettiHTML(26);
+}
+function buzz(){
+  try{ if(navigator.vibrate) navigator.vibrate([18,40,18,40,30]); }catch(e){}
+}
+function bounceEmoji(container){
+  if(!container) return;
+  const emojiEl = container.querySelector('.ov-emoji');
+  if(emojiEl){
+    emojiEl.classList.remove('reveal-bounce-emoji');
+    // re-trigger animation
+    void emojiEl.offsetWidth;
+    emojiEl.classList.add('reveal-bounce-emoji');
+  }
+}
+function celebrateReveal(container){
+  fireConfettiInto(container);
+  bounceEmoji(container);
+  buzz();
+}
+function tapForMoreConfetti(el){
+  fireConfettiInto(el);
+  buzz();
+}
+
 function renderCover(){
   // 紙吹雪と光の粒をランダムに散らす
   const colors = ['#F2A0B5','#F6C667','#9FCBA8','#A8C8E8','#E1BEE7'];
@@ -1520,6 +1653,13 @@ function revealHotel(){
     }
     bodyEl.innerHTML = html;
   }
+  // マップカードに紙吹雪を散らして、バイブレーション
+  const mapCardEl = document.querySelector('.map-card');
+  if(mapCardEl){
+    mapCardEl.style.position = 'relative';
+    fireConfettiInto(mapCardEl);
+  }
+  buzz();
   // 一度revealしたら？マークは再表示不要にする（クリック済みフラグ）
   s._revealed = true;
 }
@@ -1527,7 +1667,9 @@ function revealHotel(){
 function go(d){
   const curStep = steps[cur];
   if(d===1 && cur===total-1){
-    document.getElementById('cel-end').classList.add('show');
+    const endEl = document.getElementById('cel-end');
+    endEl.classList.add('show');
+    celebrateReveal(endEl);
     return;
   }
   const next = Math.max(0, Math.min(total-1, cur+d));
@@ -1537,12 +1679,16 @@ function go(d){
       const w = getWeather();
       const bodyEl = document.getElementById('cel-day1-body');
       if(bodyEl){
-        bodyEl.innerHTML = w === 'rainy'
-          ? '1日目おつかれ〜🌸<br>雨の宇治散策から最高級スパ、<br>鮨いい村の夜まで楽しんできたね💕'
-          : '1日目おつかれ〜🌸<br>貴船の川床から最高級スパ、<br>鮨いい村の夜まで楽しんできたね💕';
+        if(w === 'rainy'){
+          bodyEl.innerHTML = '1日目おつかれ〜🌸<br>雨の日本酒ブレンド体験から最高級スパ、<br>鮨いい村の夜まで楽しんできたね💕';
+        } else {
+          bodyEl.innerHTML = '1日目おつかれ〜🌸<br>貴船の川床から最高級スパ、<br>鮨いい村の夜まで楽しんできたね💕';
+        }
       }
     }
-    document.getElementById(curStep.revealOnLeave).classList.add('show');
+    const ovEl = document.getElementById(curStep.revealOnLeave);
+    ovEl.classList.add('show');
+    celebrateReveal(ovEl);
     cur = next; save(); render();
     return;
   }
